@@ -1,0 +1,23 @@
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (None)
+              6 IMPORT_NAME              0 (sys)
+              8 STORE_NAME               0 (sys)
+
+  3          10 LOAD_CONST               0 (0)
+             12 LOAD_CONST               2 (('main',))
+             14 IMPORT_NAME              1 (ao486prep.__main__)
+             16 IMPORT_FROM              2 (main)
+             18 STORE_NAME               2 (main)
+             20 POP_TOP
+
+  5          22 PUSH_NULL
+             24 LOAD_NAME                0 (sys)
+             26 LOAD_ATTR                6 (exit)
+             46 PUSH_NULL
+             48 LOAD_NAME                2 (main)
+             50 CALL                     0
+             58 CALL                     1
+             66 POP_TOP
+             68 RETURN_CONST             1 (None)

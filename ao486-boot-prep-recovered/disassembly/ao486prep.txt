@@ -1,0 +1,8 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Make AO486.VHD boot images for the SiDi128 ao486 core.')
+              4 STORE_NAME               0 (__doc__)
+
+  2           6 LOAD_CONST               1 ('1.0.0')
+              8 STORE_NAME               1 (__version__)
+             10 RETURN_CONST             2 (None)

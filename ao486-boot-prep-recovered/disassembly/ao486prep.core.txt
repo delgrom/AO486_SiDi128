@@ -1,0 +1,3428 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("ao486prep core: turn any bootable PC hard-disk image into an AO486.VHD for the\nSiDi128 ao486 core (486tang boot loader layout).\n\nOutput layout (512-byte sectors), as read by the core's boot loader:\n    0..127    system BIOS      (boot0.rom, 64 KB)\n    128..191  VGA BIOS         (boot1.rom, 32 KB)\n    192..194  config stream    ({addr32, data32} pairs, little endian, addr 0 = end)\n    195..255  zero\n    256..     the hard disk    (unchanged, sector for sector)\n\nThe config stream programs CMOS (RAM size, drive translation, ...) and the IDE\ndrive (geometry + IDENTIFY block).  The geometry is chosen so that the BIOS\n(Bochs-style rombios) presents DOS with the same logical CHS geometry the disk\nwas formatted with (read from the FAT boot sector), so images from MiSTer's\nao486, from Next186 or from a real PC keep booting.\n")
+              4 STORE_NAME               0 (__doc__)
+
+ 17           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 19          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (datetime)
+             24 STORE_NAME               4 (_dt)
+
+ 20          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              5 (os)
+             32 STORE_NAME               5 (os)
+
+ 21          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              6 (struct)
+             40 STORE_NAME               6 (struct)
+
+ 22          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('dataclass', 'field'))
+             46 IMPORT_NAME              7 (dataclasses)
+             48 IMPORT_FROM              8 (dataclass)
+             50 STORE_NAME               8 (dataclass)
+             52 IMPORT_FROM              9 (field)
+             54 STORE_NAME               9 (field)
+             56 POP_TOP
+
+ 23          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               5 (('BinaryIO', 'Callable', 'List', 'Optional', 'Tuple'))
+             62 IMPORT_NAME             10 (typing)
+             64 IMPORT_FROM             11 (BinaryIO)
+             66 STORE_NAME              11 (BinaryIO)
+             68 IMPORT_FROM             12 (Callable)
+             70 STORE_NAME              12 (Callable)
+             72 IMPORT_FROM             13 (List)
+             74 STORE_NAME              13 (List)
+             76 IMPORT_FROM             14 (Optional)
+             78 STORE_NAME              14 (Optional)
+             80 IMPORT_FROM             15 (Tuple)
+             82 STORE_NAME              15 (Tuple)
+             84 POP_TOP
+
+ 25          86 LOAD_CONST               6 (512)
+             88 STORE_NAME              16 (SECTOR)
+
+ 26          90 LOAD_CONST               7 (128)
+             92 STORE_NAME              17 (BIOS_SECTORS)
+
+ 27          94 LOAD_CONST               8 ((128, 64))
+             96 UNPACK_SEQUENCE          2
+            100 STORE_NAME              18 (VGA_FIRST)
+            102 STORE_NAME              19 (VGA_SECTORS)
+
+ 28         104 LOAD_CONST               9 ((192, 3))
+            106 UNPACK_SEQUENCE          2
+            110 STORE_NAME              20 (CFG_FIRST)
+            112 STORE_NAME              21 (CFG_SECTORS)
+
+ 29         114 LOAD_CONST              10 (256)
+            116 STORE_NAME              22 (HDD_FIRST)
+
+ 30         118 LOAD_CONST              11 (32)
+            120 STORE_NAME              23 (MAX_RAM_MB)
+
+ 31         122 LOAD_CONST              12 (2)
+            124 STORE_NAME              24 (MIN_RAM_MB)
+
+ 33         126 BUILD_SET                0
+            128 LOAD_CONST              13 (frozenset({1, 4, 6, 11, 12, 14, 17, 20, 22, 27, 28, 30}))
+            130 SET_UPDATE               1
+            132 STORE_NAME              25 (FAT_TYPES)
+
+ 34         134 BUILD_SET                0
+            136 LOAD_CONST              14 (frozenset({5, 133, 15}))
+            138 SET_UPDATE               1
+            140 STORE_NAME              26 (EXT_TYPES)
+
+ 36         142 LOAD_CONST              15 ((0, 1))
+            144 UNPACK_SEQUENCE          2
+            148 STORE_NAME              27 (TRANSLATION_NONE)
+            150 STORE_NAME              28 (TRANSLATION_LBA)
+
+ 39         152 PUSH_NULL
+            154 LOAD_BUILD_CLASS
+            156 LOAD_CONST              16 (<code object PrepError at 0x74cdc4ca2320, file "ao486prep\core.py", line 39>)
+            158 MAKE_FUNCTION            0
+            160 LOAD_CONST              17 ('PrepError')
+            162 LOAD_NAME               29 (Exception)
+            164 CALL                     3
+            172 STORE_NAME              30 (PrepError)
+
+ 44         174 LOAD_CONST              54 (('total_sectors', 'int', 'return', 'int'))
+            176 LOAD_CONST              18 (<code object bochs_lba_heads at 0x74cdc4cb99b0, file "ao486prep\core.py", line 44>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              31 (bochs_lba_heads)
+
+ 59         182 LOAD_CONST               1 (0)
+            184 LOAD_CONST              19 (1096704)
+            186 LOAD_CONST              20 (2128896)
+
+ 60         188 LOAD_CONST              21 (4193280)
+            190 LOAD_CONST              22 (8322048)
+
+ 59         192 LOAD_CONST              23 ((16, 32, 64, 128, 255))
+            194 BUILD_CONST_KEY_MAP      5
+            196 STORE_NAME              32 (_LBA_HEADS_MIN_CAPACITY)
+
+ 63         198 LOAD_CONST              55 (('translation', 'int', 'cyl', 'int', 'heads', 'int', 'spt', 'int', 'capacity', 'int', 'return', 'Tuple[int, int, int]'))
+            200 LOAD_CONST              24 (<code object bochs_logical at 0x74cdc4d97230, file "ao486prep\core.py", line 63>)
+            202 MAKE_FUNCTION            4 (annotations)
+            204 STORE_NAME              33 (bochs_logical)
+
+ 72         206 LOAD_NAME                8 (dataclass)
+
+ 73         208 PUSH_NULL
+            210 LOAD_BUILD_CLASS
+            212 LOAD_CONST              25 (<code object Source at 0x74cdc4ccca50, file "ao486prep\core.py", line 72>)
+            214 MAKE_FUNCTION            0
+            216 LOAD_CONST              26 ('Source')
+            218 CALL                     2
+
+ 72         226 CALL                     0
+
+ 73         234 STORE_NAME              34 (Source)
+
+ 88         236 LOAD_CONST              56 (('f', 'BinaryIO', 'size', 'int', 'return', 'bool'))
+            238 LOAD_CONST              27 (<code object _looks_like_ao486 at 0x74cdc4dcac30, file "ao486prep\core.py", line 88>)
+            240 MAKE_FUNCTION            4 (annotations)
+            242 STORE_NAME              35 (_looks_like_ao486)
+
+100         244 LOAD_CONST              57 (('path', 'str', 'return', 'Source'))
+            246 LOAD_CONST              28 (<code object open_source at 0xdb8bb70, file "ao486prep\core.py", line 100>)
+            248 MAKE_FUNCTION            4 (annotations)
+            250 STORE_NAME              36 (open_source)
+
+127         252 LOAD_NAME                8 (dataclass)
+
+128         254 PUSH_NULL
+            256 LOAD_BUILD_CLASS
+            258 LOAD_CONST              29 (<code object Partition at 0x74cdc4cccb70, file "ao486prep\core.py", line 127>)
+            260 MAKE_FUNCTION            0
+            262 LOAD_CONST              30 ('Partition')
+            264 CALL                     2
+
+127         272 CALL                     0
+
+128         280 STORE_NAME              37 (Partition)
+
+138         282 LOAD_NAME                8 (dataclass)
+
+139         284 PUSH_NULL
+            286 LOAD_BUILD_CLASS
+            288 LOAD_CONST              31 (<code object Bpb at 0x74cdc4cc0d30, file "ao486prep\core.py", line 138>)
+            290 MAKE_FUNCTION            0
+            292 LOAD_CONST              32 ('Bpb')
+            294 CALL                     2
+
+138         302 CALL                     0
+
+139         310 STORE_NAME              38 (Bpb)
+
+147         312 LOAD_NAME                8 (dataclass)
+
+148         314 PUSH_NULL
+            316 LOAD_BUILD_CLASS
+            318 LOAD_CONST              33 (<code object Analysis at 0x74cdc4cccc90, file "ao486prep\core.py", line 147>)
+            320 MAKE_FUNCTION            0
+            322 LOAD_CONST              34 ('Analysis')
+            324 CALL                     2
+
+147         332 CALL                     0
+
+148         340 STORE_NAME              39 (Analysis)
+
+155         342 LOAD_CONST              58 (('b', 'bytes', 'return', 'Tuple[int, int, int]'))
+            344 LOAD_CONST              35 (<code object _decode_chs at 0x74cdc4cb9ac0, file "ao486prep\core.py", line 155>)
+            346 MAKE_FUNCTION            4 (annotations)
+            348 STORE_NAME              40 (_decode_chs)
+
+160         350 LOAD_CONST              59 (('sector', 'bytes', 'return', 'List[Partition]'))
+            352 LOAD_CONST              36 (<code object parse_mbr at 0xdb86460, file "ao486prep\core.py", line 160>)
+            354 MAKE_FUNCTION            4 (annotations)
+            356 STORE_NAME              41 (parse_mbr)
+
+176         358 LOAD_CONST              60 (('sector', 'bytes', 'lba', 'int', 'return', 'Optional[Bpb]'))
+            360 LOAD_CONST              37 (<code object parse_bpb at 0xdb72470, file "ao486prep\core.py", line 176>)
+            362 MAKE_FUNCTION            4 (annotations)
+            364 STORE_NAME              42 (parse_bpb)
+
+189         366 LOAD_CONST              61 (('f', 'BinaryIO', 'src', 'Source', 'return', 'Analysis'))
+            368 LOAD_CONST              38 (<code object analyse at 0xdb8bef0, file "ao486prep\core.py", line 189>)
+            370 MAKE_FUNCTION            4 (annotations)
+            372 STORE_NAME              43 (analyse)
+
+215         374 LOAD_NAME                8 (dataclass)
+
+216         376 PUSH_NULL
+            378 LOAD_BUILD_CLASS
+            380 LOAD_CONST              39 (<code object Plan at 0x74cdc4d97d70, file "ao486prep\core.py", line 215>)
+            382 MAKE_FUNCTION            0
+            384 LOAD_CONST              40 ('Plan')
+            386 CALL                     2
+
+215         394 CALL                     0
+
+216         402 STORE_NAME              44 (Plan)
+
+228         404 LOAD_CONST              62 (('total', 'int', 'capacity', 'int', 'reason', 'str', 'return', 'Plan'))
+            406 LOAD_CONST              41 (<code object _lba_plan at 0x74cdc4df7360, file "ao486prep\core.py", line 228>)
+            408 MAKE_FUNCTION            4 (annotations)
+            410 STORE_NAME              45 (_lba_plan)
+
+234         412 LOAD_CONST              63 ((None,))
+            414 LOAD_CONST              64 (('an', 'Analysis', 'force', 'Optional[str]', 'return', 'Plan'))
+            416 LOAD_CONST              42 (<code object plan_geometry at 0xdcfac10, file "ao486prep\core.py", line 234>)
+            418 MAKE_FUNCTION            5 (defaults, annotations)
+            420 STORE_NAME              46 (plan_geometry)
+
+292         422 LOAD_CONST              65 (('plan', 'Plan', 'return', 'List[int]'))
+            424 LOAD_CONST              43 (<code object identify_words at 0xdae7000, file "ao486prep\core.py", line 292>)
+            426 MAKE_FUNCTION            4 (annotations)
+            428 STORE_NAME              47 (identify_words)
+
+331         430 LOAD_CONST              66 (('v', 'int', 'return', 'int'))
+            432 LOAD_CONST              44 (<code object _bcd at 0x74cdc4caf210, file "ao486prep\core.py", line 331>)
+            434 MAKE_FUNCTION            4 (annotations)
+            436 STORE_NAME              48 (_bcd)
+
+335         438 LOAD_CONST              63 ((None,))
+            440 LOAD_CONST              67 (('plan', 'Plan', 'ram_mb', 'int', 'date', 'Optional[_dt.date]', 'return', 'List[Tuple[int, int]]'))
+            442 LOAD_CONST              45 (<code object build_config at 0xdcfa100, file "ao486prep\core.py", line 335>)
+            444 MAKE_FUNCTION            5 (defaults, annotations)
+            446 STORE_NAME              49 (build_config)
+
+365         448 LOAD_CONST              68 (('pairs', 'List[Tuple[int, int]]', 'return', 'bytes'))
+            450 LOAD_CONST              46 (<code object serialize_config at 0x74cdc57df2d0, file "ao486prep\core.py", line 365>)
+            452 MAKE_FUNCTION            4 (annotations)
+            454 STORE_NAME              50 (serialize_config)
+
+372         456 LOAD_CONST              69 (('raw', 'bytes', 'return', 'List[Tuple[int, int]]'))
+            458 LOAD_CONST              47 (<code object parse_config at 0x74cdc4cf41c0, file "ao486prep\core.py", line 372>)
+            460 MAKE_FUNCTION            4 (annotations)
+            462 STORE_NAME              51 (parse_config)
+
+385         464 NOP
+
+386         466 NOP
+
+385         468 LOAD_CONST              70 ((None, None, None))
+
+386         470 NOP
+
+385         472 NOP
+
+386         474 NOP
+
+385         476 LOAD_CONST              71 (('bios', 'Optional[str]', 'vgabios', 'Optional[str]', 'template', 'Optional[str]', 'return', 'bytes'))
+            478 LOAD_CONST              48 (<code object load_bios at 0xdcfa580, file "ao486prep\core.py", line 385>)
+            480 MAKE_FUNCTION            5 (defaults, annotations)
+            482 STORE_NAME              52 (load_bios)
+
+411         484 LOAD_CONST              72 (('dirs', 'str', 'return', 'Tuple[Optional[str], Optional[str]]'))
+            486 LOAD_CONST              49 (<code object find_bios_near at 0x74cdc57bb290, file "ao486prep\core.py", line 411>)
+            488 MAKE_FUNCTION            4 (annotations)
+            490 STORE_NAME              53 (find_bios_near)
+
+422         492 LOAD_NAME                8 (dataclass)
+
+423         494 PUSH_NULL
+            496 LOAD_BUILD_CLASS
+            498 LOAD_CONST              50 (<code object Report at 0x74cdc4cc1330, file "ao486prep\core.py", line 422>)
+            500 MAKE_FUNCTION            0
+            502 LOAD_CONST              51 ('Report')
+            504 CALL                     2
+
+422         512 CALL                     0
+
+423         520 STORE_NAME              54 (Report)
+
+451         522 LOAD_NAME               23 (MAX_RAM_MB)
+
+452         524 LOAD_CONST               3 (None)
+            526 LOAD_CONST               3 (None)
+            528 LOAD_CONST               3 (None)
+
+453         530 LOAD_CONST               3 (None)
+            532 LOAD_CONST              52 (False)
+
+454         534 LOAD_CONST               3 (None)
+
+451         536 BUILD_TUPLE              7
+
+452         538 NOP
+
+451         540 NOP
+
+452         542 NOP
+
+451         544 NOP
+
+452         546 NOP
+
+451         548 NOP
+
+453         550 NOP
+
+451         552 NOP
+
+453         554 NOP
+
+451         556 NOP
+
+454         558 NOP
+
+451         560 NOP
+
+454         562 NOP
+
+451         564 LOAD_CONST              73 (('input_path', 'str', 'output_path', 'Optional[str]', 'ram_mb', 'int', 'bios', 'Optional[str]', 'vgabios', 'Optional[str]', 'template', 'Optional[str]', 'geometry', 'Optional[str]', 'dry_run', 'bool', 'progress', 'Optional[Callable[[int, int], None]]', 'return', 'Report'))
+            566 LOAD_CONST              53 (<code object prepare at 0xdcfbdf0, file "ao486prep\core.py", line 451>)
+            568 MAKE_FUNCTION            5 (defaults, annotations)
+            570 STORE_NAME              55 (prepare)
+            572 RETURN_CONST             3 (None)
+
+Disassembly of <code object PrepError at 0x74cdc4ca2320, file "ao486prep\core.py", line 39>:
+ 39           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('PrepError')
+              8 STORE_NAME               2 (__qualname__)
+
+ 40          10 LOAD_CONST               1 ('Problem that stops the image from being prepared.')
+             12 STORE_NAME               3 (__doc__)
+             14 RETURN_CONST             2 (None)
+
+Disassembly of <code object bochs_lba_heads at 0x74cdc4cb99b0, file "ao486prep\core.py", line 44>:
+ 44           0 RESUME                   0
+
+ 46           2 LOAD_FAST                0 (total_sectors)
+              4 LOAD_CONST               1 (63)
+              6 BINARY_OP                2 (//)
+             10 LOAD_CONST               2 (1024)
+             12 BINARY_OP                2 (//)
+             16 STORE_FAST               1 (q)
+
+ 47          18 LOAD_FAST                1 (q)
+             20 LOAD_CONST               3 (128)
+             22 COMPARE_OP              68 (>)
+             26 POP_JUMP_IF_FALSE        1 (to 30)
+
+ 48          28 RETURN_CONST             4 (255)
+
+ 49     >>   30 LOAD_FAST                1 (q)
+             32 LOAD_CONST               5 (64)
+             34 COMPARE_OP              68 (>)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+ 50          40 RETURN_CONST             3 (128)
+
+ 51     >>   42 LOAD_FAST                1 (q)
+             44 LOAD_CONST               6 (32)
+             46 COMPARE_OP              68 (>)
+             50 POP_JUMP_IF_FALSE        1 (to 54)
+
+ 52          52 RETURN_CONST             5 (64)
+
+ 53     >>   54 LOAD_FAST                1 (q)
+             56 LOAD_CONST               7 (16)
+             58 COMPARE_OP              68 (>)
+             62 POP_JUMP_IF_FALSE        1 (to 66)
+
+ 54          64 RETURN_CONST             6 (32)
+
+ 55     >>   66 RETURN_CONST             7 (16)
+
+Disassembly of <code object bochs_logical at 0x74cdc4d97230, file "ao486prep\core.py", line 63>:
+ 63           0 RESUME                   0
+
+ 65           2 LOAD_FAST                0 (translation)
+              4 LOAD_GLOBAL              0 (TRANSLATION_LBA)
+             14 COMPARE_OP              40 (==)
+             18 POP_JUMP_IF_FALSE       32 (to 84)
+
+ 66          20 LOAD_GLOBAL              3 (NULL + bochs_lba_heads)
+             30 LOAD_FAST                4 (capacity)
+             32 CALL                     1
+             40 STORE_FAST               5 (h)
+
+ 67          42 LOAD_GLOBAL              5 (NULL + min)
+             52 LOAD_CONST               1 (1024)
+             54 LOAD_FAST                4 (capacity)
+             56 LOAD_CONST               2 (63)
+             58 BINARY_OP                2 (//)
+             62 LOAD_FAST                5 (h)
+             64 BINARY_OP                2 (//)
+             68 CALL                     2
+             76 LOAD_FAST                5 (h)
+             78 LOAD_CONST               2 (63)
+             80 BUILD_TUPLE              3
+             82 RETURN_VALUE
+
+ 68     >>   84 LOAD_GLOBAL              5 (NULL + min)
+             94 LOAD_CONST               1 (1024)
+             96 LOAD_FAST                1 (cyl)
+             98 CALL                     2
+            106 LOAD_FAST                2 (heads)
+            108 LOAD_FAST                3 (spt)
+            110 BUILD_TUPLE              3
+            112 RETURN_VALUE
+
+Disassembly of <code object Source at 0x74cdc4ccca50, file "ao486prep\core.py", line 72>:
+ 72           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Source')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 74          12 LOAD_CONST               1 ('A disk image inside a file: `offset` bytes in, `sectors` long.')
+             14 STORE_NAME               3 (__doc__)
+
+ 75          16 LOAD_CONST               2 ('str')
+             18 LOAD_NAME                4 (__annotations__)
+             20 LOAD_CONST               3 ('path')
+             22 STORE_SUBSCR
+
+ 76          26 LOAD_CONST               4 ('int')
+             28 LOAD_NAME                4 (__annotations__)
+             30 LOAD_CONST               5 ('offset')
+             32 STORE_SUBSCR
+
+ 77          36 LOAD_CONST               4 ('int')
+             38 LOAD_NAME                4 (__annotations__)
+             40 LOAD_CONST               6 ('sectors')
+             42 STORE_SUBSCR
+
+ 78          46 LOAD_CONST               2 ('str')
+             48 LOAD_NAME                4 (__annotations__)
+             50 LOAD_CONST               7 ('kind')
+             52 STORE_SUBSCR
+
+ 79          56 LOAD_CONST               8 (False)
+             58 STORE_NAME               5 (bios_from_file)
+             60 LOAD_CONST               9 ('bool')
+             62 LOAD_NAME                4 (__annotations__)
+             64 LOAD_CONST              10 ('bios_from_file')
+             66 STORE_SUBSCR
+
+ 81          70 LOAD_CONST              13 ((1,))
+             72 LOAD_CONST              14 (('f', 'BinaryIO', 'lba', 'int', 'count', 'int', 'return', 'bytes'))
+             74 LOAD_CONST              11 (<code object read at 0x74cdc4c522b0, file "ao486prep\core.py", line 81>)
+             76 MAKE_FUNCTION            5 (defaults, annotations)
+             78 STORE_NAME               6 (read)
+             80 RETURN_CONST            12 (None)
+
+Disassembly of <code object read at 0x74cdc4c522b0, file "ao486prep\core.py", line 81>:
+ 81           0 RESUME                   0
+
+ 82           2 LOAD_FAST                2 (lba)
+              4 LOAD_CONST               1 (0)
+              6 COMPARE_OP               2 (<)
+             10 POP_JUMP_IF_TRUE        18 (to 48)
+             12 LOAD_FAST                2 (lba)
+             14 LOAD_FAST                3 (count)
+             16 BINARY_OP                0 (+)
+             20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                0 (sectors)
+             42 COMPARE_OP              68 (>)
+             46 POP_JUMP_IF_FALSE        1 (to 50)
+
+ 83     >>   48 RETURN_CONST             2 (b'')
+
+ 84     >>   50 LOAD_FAST                1 (f)
+             52 LOAD_ATTR                3 (NULL|self + seek)
+             72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                4 (offset)
+             94 LOAD_FAST                2 (lba)
+             96 LOAD_GLOBAL              6 (SECTOR)
+            106 BINARY_OP                5 (*)
+            110 BINARY_OP                0 (+)
+            114 CALL                     1
+            122 POP_TOP
+
+ 85         124 LOAD_FAST                1 (f)
+            126 LOAD_ATTR                9 (NULL|self + read)
+            146 LOAD_FAST                3 (count)
+            148 LOAD_GLOBAL              6 (SECTOR)
+            158 BINARY_OP                5 (*)
+            162 CALL                     1
+            170 RETURN_VALUE
+
+Disassembly of <code object _looks_like_ao486 at 0x74cdc4dcac30, file "ao486prep\core.py", line 88>:
+ 88           0 RESUME                   0
+
+ 89           2 LOAD_FAST                1 (size)
+              4 LOAD_GLOBAL              0 (HDD_FIRST)
+             14 LOAD_CONST               1 (1)
+             16 BINARY_OP                0 (+)
+             20 LOAD_GLOBAL              2 (SECTOR)
+             30 BINARY_OP                5 (*)
+             34 COMPARE_OP               2 (<)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+ 90          40 RETURN_CONST             2 (False)
+
+ 91     >>   42 LOAD_FAST                0 (f)
+             44 LOAD_ATTR                5 (NULL|self + seek)
+             64 LOAD_GLOBAL              6 (CFG_FIRST)
+             74 LOAD_GLOBAL              2 (SECTOR)
+             84 BINARY_OP                5 (*)
+             88 CALL                     1
+             96 POP_TOP
+
+ 92          98 LOAD_FAST                0 (f)
+            100 LOAD_ATTR                9 (NULL|self + read)
+            120 LOAD_GLOBAL             10 (CFG_SECTORS)
+            130 LOAD_GLOBAL              2 (SECTOR)
+            140 BINARY_OP                5 (*)
+            144 CALL                     1
+            152 STORE_FAST               2 (cfg)
+
+ 93         154 LOAD_GLOBAL             13 (NULL + parse_config)
+            164 LOAD_FAST                2 (cfg)
+            166 CALL                     1
+            174 STORE_FAST               3 (pairs)
+
+ 94         176 LOAD_FAST                3 (pairs)
+            178 POP_JUMP_IF_FALSE       18 (to 216)
+            180 LOAD_GLOBAL             15 (NULL + any)
+            190 LOAD_CONST               3 (<code object <genexpr> at 0x74cdc4c99200, file "ao486prep\core.py", line 94>)
+            192 MAKE_FUNCTION            0
+            194 LOAD_FAST                3 (pairs)
+            196 GET_ITER
+            198 CALL                     0
+            206 CALL                     1
+            214 POP_JUMP_IF_TRUE         1 (to 218)
+
+ 95     >>  216 RETURN_CONST             2 (False)
+
+ 96     >>  218 LOAD_FAST                0 (f)
+            220 LOAD_ATTR                5 (NULL|self + seek)
+            240 LOAD_GLOBAL             16 (VGA_FIRST)
+            250 LOAD_GLOBAL              2 (SECTOR)
+            260 BINARY_OP                5 (*)
+            264 CALL                     1
+            272 POP_TOP
+
+ 97         274 LOAD_FAST                0 (f)
+            276 LOAD_ATTR                9 (NULL|self + read)
+            296 LOAD_CONST               4 (2)
+            298 CALL                     1
+            306 LOAD_CONST               5 (b'U\xaa')
+            308 COMPARE_OP              40 (==)
+            312 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x74cdc4c99200, file "ao486prep\core.py", line 94>:
+ 94           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                12 (to 36)
+             12 UNPACK_SEQUENCE          2
+             16 STORE_FAST               1 (a)
+             18 STORE_FAST               2 (_)
+             20 LOAD_FAST                1 (a)
+             22 LOAD_CONST               0 (62512)
+             24 COMPARE_OP              40 (==)
+             28 YIELD_VALUE              1
+             30 RESUME                   1
+             32 POP_TOP
+             34 JUMP_BACKWARD           14 (to 8)
+        >>   36 END_FOR
+             38 RETURN_CONST             1 (None)
+        >>   40 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             42 RERAISE                  1
+ExceptionTable:
+  4 to 38 -> 40 [0] lasti
+
+Disassembly of <code object open_source at 0xdb8bb70, file "ao486prep\core.py", line 100>:
+100           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + getsize)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 STORE_FAST               1 (size)
+
+102          64 LOAD_FAST                1 (size)
+             66 LOAD_GLOBAL              6 (SECTOR)
+             76 COMPARE_OP               2 (<)
+             80 POP_JUMP_IF_FALSE       14 (to 110)
+
+103          82 LOAD_GLOBAL              9 (NULL + PrepError)
+             92 LOAD_FAST                0 (path)
+             94 FORMAT_VALUE             0
+             96 LOAD_CONST               1 (': file is too small to be a disk image')
+             98 BUILD_STRING             2
+            100 CALL                     1
+            108 RAISE_VARARGS            1
+
+104     >>  110 LOAD_GLOBAL             11 (NULL + open)
+            120 LOAD_FAST                0 (path)
+            122 LOAD_CONST               2 ('rb')
+            124 CALL                     2
+            132 BEFORE_WITH
+            134 STORE_FAST               2 (f)
+
+105         136 LOAD_FAST                2 (f)
+            138 LOAD_ATTR               13 (NULL|self + read)
+            158 LOAD_CONST               3 (8)
+            160 CALL                     1
+            168 STORE_FAST               3 (head)
+
+106         170 LOAD_FAST                2 (f)
+            172 LOAD_ATTR               15 (NULL|self + seek)
+            192 LOAD_FAST                1 (size)
+            194 LOAD_GLOBAL              6 (SECTOR)
+            204 BINARY_OP               10 (-)
+            208 CALL                     1
+            216 POP_TOP
+
+107         218 LOAD_FAST                2 (f)
+            220 LOAD_ATTR               13 (NULL|self + read)
+            240 LOAD_GLOBAL              6 (SECTOR)
+            250 CALL                     1
+            258 STORE_FAST               4 (footer)
+
+108         260 LOAD_FAST                3 (head)
+            262 LOAD_CONST               4 (b'conectix')
+            264 COMPARE_OP              40 (==)
+            268 POP_JUMP_IF_FALSE       14 (to 298)
+
+109         270 LOAD_GLOBAL              9 (NULL + PrepError)
+            280 LOAD_FAST                0 (path)
+            282 FORMAT_VALUE             0
+            284 LOAD_CONST               5 (': this is a dynamic/differencing Microsoft VHD. Convert it to a fixed-size (or raw) image first.')
+            286 BUILD_STRING             2
+            288 CALL                     1
+            296 RAISE_VARARGS            1
+
+111     >>  298 LOAD_FAST                1 (size)
+            300 STORE_FAST               5 (data_bytes)
+
+112         302 LOAD_CONST               6 ('raw')
+            304 STORE_FAST               6 (kind)
+
+113         306 LOAD_FAST                4 (footer)
+            308 LOAD_CONST               0 (None)
+            310 LOAD_CONST               3 (8)
+            312 BINARY_SLICE
+            314 LOAD_CONST               4 (b'conectix')
+            316 COMPARE_OP              40 (==)
+            320 POP_JUMP_IF_FALSE       61 (to 444)
+
+114         322 LOAD_GLOBAL             17 (NULL + struct)
+            332 LOAD_ATTR               18 (unpack)
+            352 LOAD_CONST               7 ('>I')
+            354 LOAD_FAST                4 (footer)
+            356 LOAD_CONST               8 (60)
+            358 LOAD_CONST               9 (64)
+            360 BINARY_SLICE
+            362 CALL                     2
+            370 LOAD_CONST              10 (0)
+            372 BINARY_SUBSCR
+            376 STORE_FAST               7 (disk_type)
+
+115         378 LOAD_FAST                7 (disk_type)
+            380 LOAD_CONST              11 (2)
+            382 COMPARE_OP              55 (!=)
+            386 POP_JUMP_IF_FALSE       17 (to 422)
+
+116         388 LOAD_GLOBAL              9 (NULL + PrepError)
+            398 LOAD_FAST                0 (path)
+            400 FORMAT_VALUE             0
+            402 LOAD_CONST              12 (': Microsoft VHD of type ')
+            404 LOAD_FAST                7 (disk_type)
+            406 FORMAT_VALUE             0
+            408 LOAD_CONST              13 (' (only fixed VHDs are supported)')
+            410 BUILD_STRING             4
+            412 CALL                     1
+            420 RAISE_VARARGS            1
+
+117     >>  422 LOAD_FAST                1 (size)
+            424 LOAD_GLOBAL              6 (SECTOR)
+            434 BINARY_OP               10 (-)
+            438 STORE_FAST               5 (data_bytes)
+
+118         440 LOAD_CONST              14 ('raw+vhd-footer')
+            442 STORE_FAST               6 (kind)
+
+119     >>  444 LOAD_GLOBAL             21 (NULL + _looks_like_ao486)
+            454 LOAD_FAST                2 (f)
+            456 LOAD_FAST                5 (data_bytes)
+            458 CALL                     2
+            466 POP_JUMP_IF_FALSE       49 (to 566)
+
+120         468 LOAD_GLOBAL             23 (NULL + Source)
+            478 LOAD_FAST                0 (path)
+            480 LOAD_GLOBAL             24 (HDD_FIRST)
+            490 LOAD_GLOBAL              6 (SECTOR)
+            500 BINARY_OP                5 (*)
+            504 LOAD_FAST                5 (data_bytes)
+            506 LOAD_GLOBAL              6 (SECTOR)
+            516 BINARY_OP                2 (//)
+            520 LOAD_GLOBAL             24 (HDD_FIRST)
+            530 BINARY_OP               10 (-)
+            534 LOAD_CONST              15 ('ao486')
+            536 LOAD_CONST              16 (True)
+            538 CALL                     5
+
+104         546 SWAP                     2
+            548 LOAD_CONST               0 (None)
+            550 LOAD_CONST               0 (None)
+            552 LOAD_CONST               0 (None)
+            554 CALL                     2
+            562 POP_TOP
+            564 RETURN_VALUE
+
+119     >>  566 NOP
+
+104         568 LOAD_CONST               0 (None)
+            570 LOAD_CONST               0 (None)
+            572 LOAD_CONST               0 (None)
+            574 CALL                     2
+            582 POP_TOP
+
+121     >>  584 LOAD_FAST_CHECK          5 (data_bytes)
+            586 LOAD_GLOBAL              6 (SECTOR)
+            596 BINARY_OP                6 (%)
+            600 POP_JUMP_IF_FALSE       12 (to 626)
+
+122         602 LOAD_FAST                5 (data_bytes)
+            604 LOAD_FAST                5 (data_bytes)
+            606 LOAD_GLOBAL              6 (SECTOR)
+            616 BINARY_OP                6 (%)
+            620 BINARY_OP               23 (-=)
+            624 STORE_FAST               5 (data_bytes)
+
+123     >>  626 LOAD_GLOBAL             23 (NULL + Source)
+            636 LOAD_FAST                0 (path)
+            638 LOAD_CONST              10 (0)
+            640 LOAD_FAST                5 (data_bytes)
+            642 LOAD_GLOBAL              6 (SECTOR)
+            652 BINARY_OP                2 (//)
+            656 LOAD_FAST_CHECK          6 (kind)
+            658 CALL                     4
+            666 RETURN_VALUE
+
+104     >>  668 PUSH_EXC_INFO
+            670 WITH_EXCEPT_START
+            672 POP_JUMP_IF_TRUE         1 (to 676)
+            674 RERAISE                  2
+        >>  676 POP_TOP
+            678 POP_EXCEPT
+            680 POP_TOP
+            682 POP_TOP
+            684 JUMP_BACKWARD           51 (to 584)
+        >>  686 COPY                     3
+            688 POP_EXCEPT
+            690 RERAISE                  1
+ExceptionTable:
+  134 to 544 -> 668 [1] lasti
+  668 to 676 -> 686 [3] lasti
+
+Disassembly of <code object Partition at 0x74cdc4cccb70, file "ao486prep\core.py", line 127>:
+127           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Partition')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+129          12 LOAD_CONST               1 ('int')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('index')
+             18 STORE_SUBSCR
+
+130          22 LOAD_CONST               3 ('bool')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               4 ('boot')
+             28 STORE_SUBSCR
+
+131          32 LOAD_CONST               1 ('int')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               5 ('ptype')
+             38 STORE_SUBSCR
+
+132          42 LOAD_CONST               1 ('int')
+             44 LOAD_NAME                3 (__annotations__)
+             46 LOAD_CONST               6 ('lba')
+             48 STORE_SUBSCR
+
+133          52 LOAD_CONST               1 ('int')
+             54 LOAD_NAME                3 (__annotations__)
+             56 LOAD_CONST               7 ('sectors')
+             58 STORE_SUBSCR
+
+134          62 LOAD_CONST               8 ('Tuple[int, int, int]')
+             64 LOAD_NAME                3 (__annotations__)
+             66 LOAD_CONST               9 ('chs_start')
+             68 STORE_SUBSCR
+
+135          72 LOAD_CONST               8 ('Tuple[int, int, int]')
+             74 LOAD_NAME                3 (__annotations__)
+             76 LOAD_CONST              10 ('chs_end')
+             78 STORE_SUBSCR
+             82 RETURN_CONST            11 (None)
+
+Disassembly of <code object Bpb at 0x74cdc4cc0d30, file "ao486prep\core.py", line 138>:
+138           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Bpb')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+140          12 LOAD_CONST               1 ('int')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('lba')
+             18 STORE_SUBSCR
+
+141          22 LOAD_CONST               1 ('int')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               3 ('heads')
+             28 STORE_SUBSCR
+
+142          32 LOAD_CONST               1 ('int')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               4 ('spt')
+             38 STORE_SUBSCR
+
+143          42 LOAD_CONST               1 ('int')
+             44 LOAD_NAME                3 (__annotations__)
+             46 LOAD_CONST               5 ('hidden')
+             48 STORE_SUBSCR
+
+144          52 LOAD_CONST               6 ('str')
+             54 LOAD_NAME                3 (__annotations__)
+             56 LOAD_CONST               7 ('fs')
+             58 STORE_SUBSCR
+             62 RETURN_CONST             8 (None)
+
+Disassembly of <code object Analysis at 0x74cdc4cccc90, file "ao486prep\core.py", line 147>:
+147           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Analysis')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+149          12 LOAD_CONST               1 ('int')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('total')
+             18 STORE_SUBSCR
+
+150          22 PUSH_NULL
+             24 LOAD_NAME                4 (field)
+             26 LOAD_NAME                5 (list)
+             28 KW_NAMES                 3 (('default_factory',))
+             30 CALL                     1
+             38 STORE_NAME               6 (partitions)
+             40 LOAD_CONST               4 ('List[Partition]')
+             42 LOAD_NAME                3 (__annotations__)
+             44 LOAD_CONST               5 ('partitions')
+             46 STORE_SUBSCR
+
+151          50 LOAD_CONST               6 (None)
+             52 STORE_NAME               7 (bpb)
+             54 LOAD_CONST               7 ('Optional[Bpb]')
+             56 LOAD_NAME                3 (__annotations__)
+             58 LOAD_CONST               8 ('bpb')
+             60 STORE_SUBSCR
+
+152          64 PUSH_NULL
+             66 LOAD_NAME                4 (field)
+             68 LOAD_NAME                5 (list)
+             70 KW_NAMES                 3 (('default_factory',))
+             72 CALL                     1
+             80 STORE_NAME               8 (notes)
+             82 LOAD_CONST               9 ('List[str]')
+             84 LOAD_NAME                3 (__annotations__)
+             86 LOAD_CONST              10 ('notes')
+             88 STORE_SUBSCR
+             92 RETURN_CONST             6 (None)
+
+Disassembly of <code object _decode_chs at 0x74cdc4cb9ac0, file "ao486prep\core.py", line 155>:
+155           0 RESUME                   0
+
+156           2 LOAD_FAST                0 (b)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                0 (b)
+             12 LOAD_CONST               2 (1)
+             14 BINARY_SUBSCR
+             18 LOAD_FAST                0 (b)
+             20 LOAD_CONST               3 (2)
+             22 BINARY_SUBSCR
+             26 STORE_FAST               3 (cyl_lo)
+             28 STORE_FAST               2 (sec_cyl)
+             30 STORE_FAST               1 (head)
+
+157          32 LOAD_FAST                2 (sec_cyl)
+             34 LOAD_CONST               4 (192)
+             36 BINARY_OP                1 (&)
+             40 LOAD_CONST               3 (2)
+             42 BINARY_OP                3 (<<)
+             46 LOAD_FAST                3 (cyl_lo)
+             48 BINARY_OP                7 (|)
+             52 LOAD_FAST                1 (head)
+             54 LOAD_FAST                2 (sec_cyl)
+             56 LOAD_CONST               5 (63)
+             58 BINARY_OP                1 (&)
+             62 BUILD_TUPLE              3
+             64 RETURN_VALUE
+
+Disassembly of <code object parse_mbr at 0xdb86460, file "ao486prep\core.py", line 160>:
+160           0 RESUME                   0
+
+161           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                0 (sector)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (SECTOR)
+             32 COMPARE_OP               2 (<)
+             36 POP_JUMP_IF_TRUE         8 (to 54)
+             38 LOAD_FAST                0 (sector)
+             40 LOAD_CONST               1 (510)
+             42 LOAD_CONST               2 (512)
+             44 BINARY_SLICE
+             46 LOAD_CONST               3 (b'U\xaa')
+             48 COMPARE_OP              55 (!=)
+             52 POP_JUMP_IF_FALSE        2 (to 58)
+
+162     >>   54 BUILD_LIST               0
+             56 RETURN_VALUE
+
+163     >>   58 BUILD_LIST               0
+             60 STORE_FAST               1 (parts)
+
+164          62 LOAD_GLOBAL              5 (NULL + range)
+             72 LOAD_CONST               4 (4)
+             74 CALL                     1
+             82 GET_ITER
+        >>   84 FOR_ITER               139 (to 366)
+             88 STORE_FAST               2 (i)
+
+165          90 LOAD_FAST                0 (sector)
+             92 LOAD_CONST               5 (446)
+             94 LOAD_CONST               6 (16)
+             96 LOAD_FAST                2 (i)
+             98 BINARY_OP                5 (*)
+            102 BINARY_OP                0 (+)
+            106 LOAD_CONST               5 (446)
+            108 LOAD_CONST               6 (16)
+            110 LOAD_FAST                2 (i)
+            112 LOAD_CONST               7 (1)
+            114 BINARY_OP                0 (+)
+            118 BINARY_OP                5 (*)
+            122 BINARY_OP                0 (+)
+            126 BINARY_SLICE
+            128 STORE_FAST               3 (e)
+
+166         130 LOAD_FAST                3 (e)
+            132 LOAD_CONST               4 (4)
+            134 BINARY_SUBSCR
+            138 STORE_FAST               4 (ptype)
+
+167         140 LOAD_GLOBAL              7 (NULL + struct)
+            150 LOAD_ATTR                8 (unpack)
+            170 LOAD_CONST               8 ('<II')
+            172 LOAD_FAST                3 (e)
+            174 LOAD_CONST               9 (8)
+            176 LOAD_CONST               6 (16)
+            178 BINARY_SLICE
+            180 CALL                     2
+            188 UNPACK_SEQUENCE          2
+            192 STORE_FAST               5 (lba)
+            194 STORE_FAST               6 (n)
+
+168         196 LOAD_FAST                4 (ptype)
+            198 LOAD_CONST              10 (0)
+            200 COMPARE_OP              40 (==)
+            204 POP_JUMP_IF_TRUE         5 (to 216)
+            206 LOAD_FAST                6 (n)
+            208 LOAD_CONST              10 (0)
+            210 COMPARE_OP              40 (==)
+            214 POP_JUMP_IF_FALSE        1 (to 218)
+
+169     >>  216 JUMP_BACKWARD           67 (to 84)
+
+170     >>  218 LOAD_FAST                3 (e)
+            220 LOAD_CONST              10 (0)
+            222 BINARY_SUBSCR
+            226 LOAD_CONST              11 ((0, 128))
+            228 CONTAINS_OP              1
+            230 POP_JUMP_IF_FALSE        4 (to 240)
+
+171         232 BUILD_LIST               0
+            234 SWAP                     2
+            236 POP_TOP
+            238 RETURN_VALUE
+
+172     >>  240 LOAD_FAST                1 (parts)
+            242 LOAD_ATTR               11 (NULL|self + append)
+            262 LOAD_GLOBAL             13 (NULL + Partition)
+            272 LOAD_FAST                2 (i)
+            274 LOAD_FAST                3 (e)
+            276 LOAD_CONST              10 (0)
+            278 BINARY_SUBSCR
+            282 LOAD_CONST              12 (128)
+            284 COMPARE_OP              40 (==)
+            288 LOAD_FAST                4 (ptype)
+            290 LOAD_FAST                5 (lba)
+            292 LOAD_FAST                6 (n)
+            294 LOAD_GLOBAL             15 (NULL + _decode_chs)
+            304 LOAD_FAST                3 (e)
+            306 LOAD_CONST               7 (1)
+            308 LOAD_CONST               4 (4)
+            310 BINARY_SLICE
+            312 CALL                     1
+            320 LOAD_GLOBAL             15 (NULL + _decode_chs)
+            330 LOAD_FAST                3 (e)
+            332 LOAD_CONST              13 (5)
+            334 LOAD_CONST               9 (8)
+            336 BINARY_SLICE
+            338 CALL                     1
+            346 CALL                     7
+            354 CALL                     1
+            362 POP_TOP
+            364 JUMP_BACKWARD          141 (to 84)
+
+164     >>  366 END_FOR
+
+173         368 LOAD_FAST                1 (parts)
+            370 RETURN_VALUE
+
+Disassembly of <code object parse_bpb at 0xdb72470, file "ao486prep\core.py", line 176>:
+176           0 RESUME                   0
+
+177           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                0 (sector)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (SECTOR)
+             32 COMPARE_OP               2 (<)
+             36 POP_JUMP_IF_TRUE         8 (to 54)
+             38 LOAD_FAST                0 (sector)
+             40 LOAD_CONST               1 (510)
+             42 LOAD_CONST               2 (512)
+             44 BINARY_SLICE
+             46 LOAD_CONST               3 (b'U\xaa')
+             48 COMPARE_OP              55 (!=)
+             52 POP_JUMP_IF_FALSE        1 (to 56)
+
+178     >>   54 RETURN_CONST             0 (None)
+
+179     >>   56 LOAD_FAST                0 (sector)
+             58 LOAD_CONST               4 (0)
+             60 BINARY_SUBSCR
+             64 LOAD_CONST               5 ((235, 233))
+             66 CONTAINS_OP              1
+             68 POP_JUMP_IF_FALSE        1 (to 72)
+
+180          70 RETURN_CONST             0 (None)
+
+181     >>   72 LOAD_GLOBAL              5 (NULL + struct)
+             82 LOAD_ATTR                6 (unpack)
+            102 LOAD_CONST               6 ('<H')
+            104 LOAD_FAST                0 (sector)
+            106 LOAD_CONST               7 (11)
+            108 LOAD_CONST               8 (13)
+            110 BINARY_SLICE
+            112 CALL                     2
+            120 UNPACK_SEQUENCE          1
+            124 STORE_FAST               2 (bps)
+
+182         126 LOAD_GLOBAL              5 (NULL + struct)
+            136 LOAD_ATTR                6 (unpack)
+            156 LOAD_CONST               9 ('<HHI')
+            158 LOAD_FAST                0 (sector)
+            160 LOAD_CONST              10 (24)
+            162 LOAD_CONST              11 (32)
+            164 BINARY_SLICE
+            166 CALL                     2
+            174 UNPACK_SEQUENCE          3
+            178 STORE_FAST               3 (spt)
+            180 STORE_FAST               4 (heads)
+            182 STORE_FAST               5 (hidden)
+
+183         184 LOAD_FAST                2 (bps)
+            186 LOAD_CONST               2 (512)
+            188 COMPARE_OP              55 (!=)
+            192 POP_JUMP_IF_TRUE        27 (to 248)
+            194 LOAD_CONST              12 (1)
+            196 LOAD_FAST                3 (spt)
+            198 SWAP                     2
+            200 COPY                     2
+            202 COMPARE_OP              26 (<=)
+            206 POP_JUMP_IF_FALSE        5 (to 218)
+            208 LOAD_CONST              13 (63)
+            210 COMPARE_OP              26 (<=)
+            214 POP_JUMP_IF_FALSE       16 (to 248)
+            216 JUMP_FORWARD             2 (to 222)
+        >>  218 POP_TOP
+
+184         220 RETURN_CONST             0 (None)
+
+183     >>  222 LOAD_CONST              12 (1)
+            224 LOAD_FAST                4 (heads)
+            226 SWAP                     2
+            228 COPY                     2
+            230 COMPARE_OP              26 (<=)
+            234 POP_JUMP_IF_FALSE        5 (to 246)
+            236 LOAD_CONST              14 (255)
+            238 COMPARE_OP              26 (<=)
+            242 POP_JUMP_IF_TRUE         3 (to 250)
+
+184         244 RETURN_CONST             0 (None)
+
+183     >>  246 POP_TOP
+
+184     >>  248 RETURN_CONST             0 (None)
+
+185     >>  250 LOAD_FAST                0 (sector)
+            252 LOAD_CONST              15 (82)
+            254 LOAD_CONST              16 (87)
+            256 BINARY_SLICE
+            258 LOAD_CONST              17 (b'FAT32')
+            260 COMPARE_OP              40 (==)
+            264 POP_JUMP_IF_FALSE        2 (to 270)
+            266 LOAD_CONST              18 ('FAT32')
+            268 JUMP_FORWARD            38 (to 346)
+        >>  270 LOAD_FAST                0 (sector)
+            272 LOAD_CONST              19 (54)
+            274 LOAD_CONST              20 (59)
+            276 BINARY_SLICE
+            278 LOAD_ATTR                9 (NULL|self + decode)
+            298 LOAD_CONST              21 ('ascii')
+            300 LOAD_CONST              22 ('replace')
+            302 CALL                     2
+            310 LOAD_ATTR               11 (NULL|self + strip)
+            330 CALL                     0
+            338 COPY                     1
+            340 POP_JUMP_IF_TRUE         2 (to 346)
+            342 POP_TOP
+            344 LOAD_CONST              23 ('FAT')
+        >>  346 STORE_FAST               6 (fs)
+
+186         348 LOAD_GLOBAL             13 (NULL + Bpb)
+            358 LOAD_FAST                1 (lba)
+            360 LOAD_FAST                4 (heads)
+            362 LOAD_FAST                3 (spt)
+            364 LOAD_FAST                5 (hidden)
+            366 LOAD_FAST                6 (fs)
+            368 CALL                     5
+            376 RETURN_VALUE
+
+Disassembly of <code object analyse at 0xdb8bef0, file "ao486prep\core.py", line 189>:
+189           0 RESUME                   0
+
+190           2 LOAD_GLOBAL              1 (NULL + Analysis)
+             12 LOAD_FAST                1 (src)
+             14 LOAD_ATTR                2 (sectors)
+             34 CALL                     1
+             42 STORE_FAST               2 (a)
+
+191          44 LOAD_FAST                1 (src)
+             46 LOAD_ATTR                5 (NULL|self + read)
+             66 LOAD_FAST                0 (f)
+             68 LOAD_CONST               1 (0)
+             70 CALL                     2
+             78 STORE_FAST               3 (s0)
+
+192          80 LOAD_GLOBAL              7 (NULL + parse_mbr)
+             90 LOAD_FAST                3 (s0)
+             92 CALL                     1
+            100 LOAD_FAST                2 (a)
+            102 STORE_ATTR               4 (partitions)
+
+193         112 LOAD_FAST                2 (a)
+            114 LOAD_ATTR                8 (partitions)
+            134 POP_JUMP_IF_FALSE      197 (to 530)
+
+194         136 LOAD_FAST                2 (a)
+            138 LOAD_ATTR                8 (partitions)
+            158 GET_ITER
+            160 LOAD_FAST_AND_CLEAR      4 (p)
+            162 SWAP                     2
+            164 BUILD_LIST               0
+            166 SWAP                     2
+        >>  168 FOR_ITER                23 (to 218)
+            172 STORE_FAST               4 (p)
+            174 LOAD_FAST                4 (p)
+            176 LOAD_ATTR               10 (ptype)
+            196 LOAD_GLOBAL             12 (FAT_TYPES)
+            206 CONTAINS_OP              0
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+            210 JUMP_BACKWARD           22 (to 168)
+        >>  212 LOAD_FAST                4 (p)
+            214 LIST_APPEND              2
+            216 JUMP_BACKWARD           25 (to 168)
+        >>  218 END_FOR
+            220 STORE_FAST               5 (cands)
+            222 STORE_FAST               4 (p)
+
+195         224 LOAD_FAST                5 (cands)
+            226 LOAD_ATTR               15 (NULL|self + sort)
+            246 LOAD_CONST               2 (<code object <lambda> at 0x74cdc4cc1130, file "ao486prep\core.py", line 195>)
+            248 MAKE_FUNCTION            0
+            250 KW_NAMES                 3 (('key',))
+            252 CALL                     1
+            260 POP_TOP
+
+196         262 LOAD_FAST                5 (cands)
+            264 GET_ITER
+        >>  266 FOR_ITER                61 (to 392)
+            270 STORE_FAST               4 (p)
+
+197         272 LOAD_GLOBAL             17 (NULL + parse_bpb)
+            282 LOAD_FAST                1 (src)
+            284 LOAD_ATTR                5 (NULL|self + read)
+            304 LOAD_FAST                0 (f)
+            306 LOAD_FAST                4 (p)
+            308 LOAD_ATTR               18 (lba)
+            328 CALL                     2
+            336 LOAD_FAST                4 (p)
+            338 LOAD_ATTR               18 (lba)
+            358 CALL                     2
+            366 STORE_FAST               6 (b)
+
+198         368 LOAD_FAST                6 (b)
+            370 POP_JUMP_IF_TRUE         1 (to 374)
+            372 JUMP_BACKWARD           54 (to 266)
+
+199     >>  374 LOAD_FAST                6 (b)
+            376 LOAD_FAST                2 (a)
+            378 STORE_ATTR              10 (bpb)
+
+200         388 POP_TOP
+            390 JUMP_FORWARD             1 (to 394)
+
+196     >>  392 END_FOR
+
+201     >>  394 LOAD_FAST                5 (cands)
+            396 POP_JUMP_IF_TRUE       114 (to 626)
+
+202         398 LOAD_FAST                2 (a)
+            400 LOAD_ATTR               22 (notes)
+            420 LOAD_ATTR               25 (NULL|self + append)
+            440 LOAD_CONST               4 ('no FAT partition in the MBR (only ')
+
+203         442 LOAD_CONST               5 (', ')
+            444 LOAD_ATTR               27 (NULL|self + join)
+            464 LOAD_CONST               6 (<code object <genexpr> at 0x74cdc4cc1230, file "ao486prep\core.py", line 203>)
+            466 MAKE_FUNCTION            0
+            468 LOAD_FAST                2 (a)
+            470 LOAD_ATTR                8 (partitions)
+            490 GET_ITER
+            492 CALL                     0
+            500 CALL                     1
+
+202         508 BINARY_OP                0 (+)
+
+203         512 LOAD_CONST               7 (')')
+
+202         514 BINARY_OP                0 (+)
+            518 CALL                     1
+            526 POP_TOP
+            528 JUMP_FORWARD            48 (to 626)
+
+205     >>  530 LOAD_GLOBAL             17 (NULL + parse_bpb)
+            540 LOAD_FAST                3 (s0)
+            542 LOAD_CONST               1 (0)
+            544 CALL                     2
+            552 STORE_FAST               6 (b)
+
+206         554 LOAD_FAST                6 (b)
+            556 POP_JUMP_IF_FALSE       34 (to 626)
+
+207         558 LOAD_FAST                6 (b)
+            560 LOAD_FAST                2 (a)
+            562 STORE_ATTR              10 (bpb)
+
+208         572 LOAD_FAST                2 (a)
+            574 LOAD_ATTR               22 (notes)
+            594 LOAD_ATTR               25 (NULL|self + append)
+            614 LOAD_CONST               8 ('no partition table: the disk starts with a FAT boot sector (superfloppy)')
+            616 CALL                     1
+            624 POP_TOP
+
+209     >>  626 LOAD_FAST                2 (a)
+            628 LOAD_ATTR               20 (bpb)
+            648 POP_JUMP_IF_NOT_NONE    27 (to 704)
+
+210         650 LOAD_FAST                2 (a)
+            652 LOAD_ATTR               22 (notes)
+            672 LOAD_ATTR               25 (NULL|self + append)
+            692 LOAD_CONST               9 ("no FAT boot sector found: geometry can't be matched to the file system")
+            694 CALL                     1
+            702 POP_TOP
+
+211     >>  704 LOAD_FAST                2 (a)
+            706 RETURN_VALUE
+        >>  708 SWAP                     2
+            710 POP_TOP
+
+194         712 SWAP                     2
+            714 STORE_FAST               4 (p)
+            716 RERAISE                  0
+ExceptionTable:
+  164 to 208 -> 708 [2]
+  212 to 218 -> 708 [2]
+
+Disassembly of <code object <lambda> at 0x74cdc4cc1130, file "ao486prep\core.py", line 195>:
+195           0 RESUME                   0
+              2 LOAD_FAST                0 (p)
+              4 LOAD_ATTR                0 (boot)
+             24 UNARY_NOT
+             26 LOAD_FAST                0 (p)
+             28 LOAD_ATTR                2 (index)
+             48 BUILD_TUPLE              2
+             50 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x74cdc4cc1230, file "ao486prep\core.py", line 203>:
+203           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                21 (to 54)
+             12 STORE_FAST               1 (p)
+             14 LOAD_CONST               0 ('type ')
+             16 LOAD_FAST                1 (p)
+             18 LOAD_ATTR                0 (ptype)
+             38 LOAD_CONST               1 ('02X')
+             40 FORMAT_VALUE             4 (with format)
+             42 LOAD_CONST               2 ('h')
+             44 BUILD_STRING             3
+             46 YIELD_VALUE              1
+             48 RESUME                   1
+             50 POP_TOP
+             52 JUMP_BACKWARD           23 (to 8)
+        >>   54 END_FOR
+             56 RETURN_CONST             3 (None)
+        >>   58 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             60 RERAISE                  1
+ExceptionTable:
+  4 to 56 -> 58 [0] lasti
+
+Disassembly of <code object Plan at 0x74cdc4d97d70, file "ao486prep\core.py", line 215>:
+215           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Plan')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+217          12 LOAD_CONST               1 ('int')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('translation')
+             18 STORE_SUBSCR
+
+218          22 LOAD_CONST               1 ('int')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               3 ('cyl')
+             28 STORE_SUBSCR
+
+219          32 LOAD_CONST               1 ('int')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               4 ('heads')
+             38 STORE_SUBSCR
+
+220          42 LOAD_CONST               1 ('int')
+             44 LOAD_NAME                3 (__annotations__)
+             46 LOAD_CONST               5 ('spt')
+             48 STORE_SUBSCR
+
+221          52 LOAD_CONST               1 ('int')
+             54 LOAD_NAME                3 (__annotations__)
+             56 LOAD_CONST               6 ('capacity')
+             58 STORE_SUBSCR
+
+222          62 LOAD_CONST               1 ('int')
+             64 LOAD_NAME                3 (__annotations__)
+             66 LOAD_CONST               7 ('media_sectors')
+             68 STORE_SUBSCR
+
+223          72 LOAD_CONST               8 ('Tuple[int, int, int]')
+             74 LOAD_NAME                3 (__annotations__)
+             76 LOAD_CONST               9 ('logical')
+             78 STORE_SUBSCR
+
+224          82 LOAD_CONST              10 ('str')
+             84 LOAD_NAME                3 (__annotations__)
+             86 LOAD_CONST              11 ('reason')
+             88 STORE_SUBSCR
+
+225          92 PUSH_NULL
+             94 LOAD_NAME                4 (field)
+             96 LOAD_NAME                5 (list)
+             98 KW_NAMES                12 (('default_factory',))
+            100 CALL                     1
+            108 STORE_NAME               6 (warnings)
+            110 LOAD_CONST              13 ('List[str]')
+            112 LOAD_NAME                3 (__annotations__)
+            114 LOAD_CONST              14 ('warnings')
+            116 STORE_SUBSCR
+            120 RETURN_CONST            15 (None)
+
+Disassembly of <code object _lba_plan at 0x74cdc4df7360, file "ao486prep\core.py", line 228>:
+228           0 RESUME                   0
+
+229           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (1)
+             14 LOAD_GLOBAL              3 (NULL + min)
+             24 LOAD_CONST               2 (16383)
+             26 LOAD_FAST                1 (capacity)
+             28 LOAD_CONST               3 (1008)
+             30 BINARY_OP                2 (//)
+             34 CALL                     2
+             42 CALL                     2
+             50 STORE_FAST               3 (cyl)
+
+230          52 LOAD_GLOBAL              5 (NULL + Plan)
+             62 LOAD_GLOBAL              6 (TRANSLATION_LBA)
+             72 LOAD_FAST                3 (cyl)
+             74 LOAD_CONST               4 (16)
+             76 LOAD_CONST               5 (63)
+             78 LOAD_FAST                1 (capacity)
+             80 LOAD_FAST                0 (total)
+
+231          82 LOAD_GLOBAL              9 (NULL + bochs_logical)
+             92 LOAD_GLOBAL              6 (TRANSLATION_LBA)
+            102 LOAD_FAST                3 (cyl)
+            104 LOAD_CONST               4 (16)
+            106 LOAD_CONST               5 (63)
+            108 LOAD_FAST                1 (capacity)
+            110 CALL                     5
+            118 LOAD_FAST                2 (reason)
+
+230         120 CALL                     8
+            128 RETURN_VALUE
+
+Disassembly of <code object plan_geometry at 0xdcfac10, file "ao486prep\core.py", line 234>:
+234           0 RESUME                   0
+
+235           2 LOAD_FAST                0 (an)
+              4 LOAD_ATTR                0 (total)
+             24 STORE_FAST               2 (total)
+
+236          26 LOAD_FAST                2 (total)
+             28 LOAD_CONST               1 (2)
+             30 COMPARE_OP               2 (<)
+             34 POP_JUMP_IF_FALSE       11 (to 58)
+
+237          36 LOAD_GLOBAL              3 (NULL + PrepError)
+             46 LOAD_CONST               2 ('the disk image is empty')
+             48 CALL                     1
+             56 RAISE_VARARGS            1
+
+238     >>   58 LOAD_FAST                1 (force)
+             60 LOAD_CONST               3 ('lba')
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE       13 (to 94)
+
+239          68 LOAD_GLOBAL              5 (NULL + _lba_plan)
+             78 LOAD_FAST                2 (total)
+             80 LOAD_FAST                2 (total)
+             82 LOAD_CONST               4 ('forced: LBA translation')
+             84 CALL                     3
+             92 RETURN_VALUE
+
+240     >>   94 LOAD_FAST                0 (an)
+             96 LOAD_ATTR                6 (bpb)
+            116 POP_JUMP_IF_NOT_NONE    47 (to 212)
+
+241         118 LOAD_GLOBAL              5 (NULL + _lba_plan)
+            128 LOAD_FAST                2 (total)
+            130 LOAD_FAST                2 (total)
+            132 LOAD_CONST               5 ("no file system to match: LBA translation, like MiSTer's ao486")
+            134 CALL                     3
+            142 STORE_FAST               3 (p)
+
+242         144 LOAD_FAST                1 (force)
+            146 LOAD_CONST               6 ('none')
+            148 COMPARE_OP              40 (==)
+            152 POP_JUMP_IF_FALSE       27 (to 208)
+
+243         154 LOAD_FAST                3 (p)
+            156 LOAD_ATTR                8 (warnings)
+            176 LOAD_ATTR               11 (NULL|self + append)
+            196 LOAD_CONST               7 ('--geometry none needs a FAT boot sector to copy heads/sectors from; using LBA')
+            198 CALL                     1
+            206 POP_TOP
+
+244     >>  208 LOAD_FAST                3 (p)
+            210 RETURN_VALUE
+
+245     >>  212 LOAD_FAST                0 (an)
+            214 LOAD_ATTR                6 (bpb)
+            234 LOAD_ATTR               12 (heads)
+            254 LOAD_FAST                0 (an)
+            256 LOAD_ATTR                6 (bpb)
+            276 LOAD_ATTR               14 (spt)
+            296 STORE_FAST               5 (S)
+            298 STORE_FAST               4 (H)
+
+246         300 LOAD_GLOBAL             17 (NULL + bochs_lba_heads)
+            310 LOAD_FAST                2 (total)
+            312 CALL                     1
+            320 STORE_FAST               6 (lba_h)
+
+247         322 LOAD_FAST                4 (H)
+            324 LOAD_CONST               8 (16)
+            326 COMPARE_OP              26 (<=)
+            330 COPY                     1
+            332 POP_JUMP_IF_FALSE       18 (to 370)
+            334 POP_TOP
+            336 LOAD_FAST                5 (S)
+            338 LOAD_CONST               9 (63)
+            340 COMPARE_OP              26 (<=)
+            344 COPY                     1
+            346 POP_JUMP_IF_FALSE       11 (to 370)
+            348 POP_TOP
+            350 LOAD_FAST                2 (total)
+            352 LOAD_FAST                4 (H)
+            354 LOAD_FAST                5 (S)
+            356 BINARY_OP                5 (*)
+            360 BINARY_OP                2 (//)
+            364 LOAD_CONST              10 (1024)
+            366 COMPARE_OP              26 (<=)
+        >>  370 STORE_FAST               7 (fits_chs)
+
+248         372 LOAD_FAST                1 (force)
+            374 LOAD_CONST               3 ('lba')
+            376 COMPARE_OP              55 (!=)
+            380 POP_JUMP_IF_FALSE       68 (to 518)
+            382 LOAD_FAST                7 (fits_chs)
+            384 POP_JUMP_IF_FALSE       66 (to 518)
+
+249         386 LOAD_GLOBAL             19 (NULL + max)
+            396 LOAD_CONST              11 (1)
+            398 LOAD_FAST                2 (total)
+            400 LOAD_FAST                4 (H)
+            402 LOAD_FAST                5 (S)
+            404 BINARY_OP                5 (*)
+            408 BINARY_OP                2 (//)
+            412 CALL                     2
+            420 STORE_FAST               8 (cyl)
+
+250         422 LOAD_GLOBAL             21 (NULL + Plan)
+            432 LOAD_GLOBAL             22 (TRANSLATION_NONE)
+            442 LOAD_FAST                8 (cyl)
+            444 LOAD_FAST                4 (H)
+            446 LOAD_FAST                5 (S)
+            448 LOAD_FAST                2 (total)
+            450 LOAD_FAST                2 (total)
+            452 LOAD_GLOBAL             25 (NULL + bochs_logical)
+            462 LOAD_GLOBAL             22 (TRANSLATION_NONE)
+            472 LOAD_FAST                8 (cyl)
+            474 LOAD_FAST                4 (H)
+            476 LOAD_FAST                5 (S)
+            478 LOAD_FAST                2 (total)
+            480 CALL                     5
+
+251         488 LOAD_CONST              12 ('file system uses ')
+            490 LOAD_FAST                4 (H)
+            492 FORMAT_VALUE             0
+            494 LOAD_CONST              13 (' heads x ')
+            496 LOAD_FAST                5 (S)
+            498 FORMAT_VALUE             0
+            500 LOAD_CONST              14 (' sectors and the disk fits in 1024 cylinders: presented 1:1 (no translation, like tools/mksdcard.py)')
+            502 BUILD_STRING             5
+
+250         504 CALL                     8
+            512 STORE_FAST               9 (plan)
+            514 EXTENDED_ARG             1
+            516 JUMP_FORWARD           292 (to 1102)
+
+253     >>  518 LOAD_FAST                1 (force)
+            520 LOAD_CONST               6 ('none')
+            522 COMPARE_OP              55 (!=)
+            526 POP_JUMP_IF_FALSE       29 (to 586)
+            528 LOAD_FAST                5 (S)
+            530 LOAD_CONST               9 (63)
+            532 COMPARE_OP              40 (==)
+            536 POP_JUMP_IF_FALSE       24 (to 586)
+            538 LOAD_FAST                4 (H)
+            540 LOAD_FAST                6 (lba_h)
+            542 COMPARE_OP              40 (==)
+            546 POP_JUMP_IF_FALSE       19 (to 586)
+
+254         548 LOAD_GLOBAL              5 (NULL + _lba_plan)
+            558 LOAD_FAST                2 (total)
+            560 LOAD_FAST                2 (total)
+
+255         562 LOAD_CONST              12 ('file system uses ')
+            564 LOAD_FAST                4 (H)
+            566 FORMAT_VALUE             0
+            568 LOAD_CONST              15 (' heads x 63 sectors = what the BIOS reports with LBA translation for this size (MiSTer ao486 images are like this)')
+            570 BUILD_STRING             3
+
+254         572 CALL                     3
+            580 STORE_FAST               9 (plan)
+            582 EXTENDED_ARG             1
+            584 JUMP_FORWARD           258 (to 1102)
+
+257     >>  586 LOAD_FAST                4 (H)
+            588 LOAD_CONST               8 (16)
+            590 COMPARE_OP              26 (<=)
+            594 POP_JUMP_IF_FALSE      107 (to 810)
+            596 LOAD_FAST                5 (S)
+            598 LOAD_CONST               9 (63)
+            600 COMPARE_OP              26 (<=)
+            604 POP_JUMP_IF_FALSE      102 (to 810)
+
+258         606 LOAD_GLOBAL             19 (NULL + max)
+            616 LOAD_CONST              11 (1)
+            618 LOAD_GLOBAL             27 (NULL + min)
+            628 LOAD_CONST              16 (65535)
+            630 LOAD_FAST                2 (total)
+            632 LOAD_FAST                4 (H)
+            634 LOAD_FAST                5 (S)
+            636 BINARY_OP                5 (*)
+            640 BINARY_OP                2 (//)
+            644 CALL                     2
+            652 CALL                     2
+            660 STORE_FAST               8 (cyl)
+
+259         662 LOAD_GLOBAL             21 (NULL + Plan)
+            672 LOAD_GLOBAL             22 (TRANSLATION_NONE)
+            682 LOAD_FAST                8 (cyl)
+            684 LOAD_FAST                4 (H)
+            686 LOAD_FAST                5 (S)
+            688 LOAD_FAST                2 (total)
+            690 LOAD_FAST                2 (total)
+            692 LOAD_GLOBAL             25 (NULL + bochs_logical)
+            702 LOAD_GLOBAL             22 (TRANSLATION_NONE)
+            712 LOAD_FAST                8 (cyl)
+            714 LOAD_FAST                4 (H)
+            716 LOAD_FAST                5 (S)
+            718 LOAD_FAST                2 (total)
+            720 CALL                     5
+
+260         728 LOAD_CONST              12 ('file system uses ')
+            730 LOAD_FAST                4 (H)
+            732 FORMAT_VALUE             0
+            734 LOAD_CONST              13 (' heads x ')
+            736 LOAD_FAST                5 (S)
+            738 FORMAT_VALUE             0
+            740 LOAD_CONST              17 (' sectors: presented 1:1 (no translation)')
+            742 BUILD_STRING             5
+
+259         744 CALL                     8
+            752 STORE_FAST               9 (plan)
+
+261         754 LOAD_FAST                9 (plan)
+            756 LOAD_ATTR                8 (warnings)
+            776 LOAD_ATTR               11 (NULL|self + append)
+            796 LOAD_CONST              18 ('the disk is larger than 1024 cylinders at this geometry; DOS (INT 13h) only reaches the first 1024 cylinders, as on a real PC')
+            798 CALL                     1
+            806 POP_TOP
+            808 JUMP_FORWARD           146 (to 1102)
+
+263     >>  810 LOAD_FAST                5 (S)
+            812 LOAD_CONST               9 (63)
+            814 COMPARE_OP              40 (==)
+            818 POP_JUMP_IF_FALSE       91 (to 1002)
+            820 LOAD_FAST                4 (H)
+            822 LOAD_GLOBAL             28 (_LBA_HEADS_MIN_CAPACITY)
+            832 CONTAINS_OP              0
+            834 POP_JUMP_IF_FALSE       83 (to 1002)
+            836 LOAD_FAST                4 (H)
+            838 LOAD_FAST                6 (lba_h)
+            840 COMPARE_OP              68 (>)
+            844 POP_JUMP_IF_FALSE       78 (to 1002)
+
+264         846 LOAD_GLOBAL             28 (_LBA_HEADS_MIN_CAPACITY)
+            856 LOAD_FAST                4 (H)
+            858 BINARY_SUBSCR
+            862 STORE_FAST              10 (cap)
+
+265         864 LOAD_GLOBAL              5 (NULL + _lba_plan)
+            874 LOAD_FAST                2 (total)
+            876 LOAD_FAST               10 (cap)
+
+266         878 LOAD_CONST              12 ('file system uses ')
+            880 LOAD_FAST                4 (H)
+            882 FORMAT_VALUE             0
+            884 LOAD_CONST              19 (' heads x 63 sectors (Next186 always uses 255 heads); the drive is reported as ')
+
+267         886 LOAD_FAST               10 (cap)
+            888 LOAD_CONST              20 (512)
+            890 BINARY_OP                5 (*)
+            894 LOAD_CONST              21 (1073741824)
+            896 BINARY_OP               11 (/)
+            900 LOAD_CONST              22 ('.2f')
+            902 FORMAT_VALUE             4 (with format)
+            904 LOAD_CONST              23 (' GB so the BIOS picks ')
+            906 LOAD_FAST                4 (H)
+            908 FORMAT_VALUE             0
+            910 LOAD_CONST              24 (' heads')
+
+266         912 BUILD_STRING             7
+
+265         914 CALL                     3
+            922 STORE_FAST               9 (plan)
+
+268         924 LOAD_FAST                9 (plan)
+            926 LOAD_ATTR                8 (warnings)
+            946 LOAD_ATTR               11 (NULL|self + append)
+            966 LOAD_CONST              25 ("the drive is reported larger than the image so the BIOS uses the same geometry; don't create partitions or format space beyond the real image size (")
+
+270         968 LOAD_FAST                2 (total)
+            970 LOAD_CONST              20 (512)
+            972 BINARY_OP                5 (*)
+            976 LOAD_CONST              26 (1048576)
+            978 BINARY_OP               11 (/)
+            982 LOAD_CONST              27 ('.0f')
+            984 FORMAT_VALUE             4 (with format)
+            986 LOAD_CONST              28 (' MB)')
+
+268         988 BUILD_STRING             3
+            990 CALL                     1
+            998 POP_TOP
+           1000 JUMP_FORWARD            50 (to 1102)
+
+272     >> 1002 LOAD_GLOBAL              5 (NULL + _lba_plan)
+           1012 LOAD_FAST                2 (total)
+           1014 LOAD_FAST                2 (total)
+           1016 LOAD_CONST              29 ('fallback: LBA translation')
+           1018 CALL                     3
+           1026 STORE_FAST               9 (plan)
+
+273        1028 LOAD_FAST                9 (plan)
+           1030 LOAD_ATTR                8 (warnings)
+           1050 LOAD_ATTR               11 (NULL|self + append)
+           1070 LOAD_CONST              30 ("the file system's geometry (")
+           1072 LOAD_FAST                4 (H)
+           1074 FORMAT_VALUE             0
+           1076 LOAD_CONST              13 (' heads x ')
+           1078 LOAD_FAST                5 (S)
+           1080 FORMAT_VALUE             0
+           1082 LOAD_CONST              31 (" sectors) can't be reproduced by this BIOS (it would report ")
+
+274        1084 LOAD_FAST                6 (lba_h)
+           1086 FORMAT_VALUE             0
+           1088 LOAD_CONST              32 (' heads x 63); DOS on this disk may not boot')
+
+273        1090 BUILD_STRING             7
+           1092 CALL                     1
+           1100 POP_TOP
+
+276     >> 1102 LOAD_FAST                9 (plan)
+           1104 LOAD_ATTR               30 (logical)
+           1124 UNPACK_SEQUENCE          3
+           1128 STORE_FAST              11 (lc)
+           1130 STORE_FAST              12 (lh)
+           1132 STORE_FAST              13 (ls)
+
+277        1134 LOAD_FAST                0 (an)
+           1136 LOAD_ATTR               32 (partitions)
+           1156 GET_ITER
+        >> 1158 FOR_ITER               170 (to 1502)
+           1162 STORE_FAST               3 (p)
+
+278        1164 LOAD_FAST                3 (p)
+           1166 LOAD_ATTR               34 (lba)
+           1186 LOAD_FAST                0 (an)
+           1188 LOAD_ATTR                6 (bpb)
+           1208 LOAD_ATTR               34 (lba)
+           1228 COMPARE_OP              40 (==)
+           1232 POP_JUMP_IF_TRUE         1 (to 1236)
+           1234 JUMP_BACKWARD           39 (to 1158)
+
+279     >> 1236 LOAD_FAST                3 (p)
+           1238 LOAD_ATTR               36 (chs_start)
+           1258 UNPACK_SEQUENCE          3
+           1262 STORE_FAST              14 (c)
+           1264 STORE_FAST              15 (h)
+           1266 STORE_FAST              16 (s)
+
+280        1268 LOAD_FAST               16 (s)
+           1270 POP_JUMP_IF_TRUE         1 (to 1274)
+           1272 JUMP_BACKWARD           58 (to 1158)
+        >> 1274 LOAD_FAST               14 (c)
+           1276 LOAD_CONST              33 (1023)
+           1278 COMPARE_OP              40 (==)
+           1282 POP_JUMP_IF_FALSE        5 (to 1294)
+           1284 LOAD_FAST               15 (h)
+           1286 LOAD_CONST              34 ((254, 255))
+           1288 CONTAINS_OP              0
+           1290 POP_JUMP_IF_FALSE        1 (to 1294)
+           1292 JUMP_BACKWARD           68 (to 1158)
+
+281     >> 1294 LOAD_FAST               14 (c)
+           1296 LOAD_FAST               12 (lh)
+           1298 BINARY_OP                5 (*)
+           1302 LOAD_FAST               15 (h)
+           1304 BINARY_OP                0 (+)
+           1308 LOAD_FAST               13 (ls)
+           1310 BINARY_OP                5 (*)
+           1314 LOAD_FAST               16 (s)
+           1316 BINARY_OP                0 (+)
+           1320 LOAD_CONST              11 (1)
+           1322 BINARY_OP               10 (-)
+           1326 LOAD_FAST                3 (p)
+           1328 LOAD_ATTR               34 (lba)
+           1348 COMPARE_OP              55 (!=)
+           1352 POP_JUMP_IF_TRUE         1 (to 1356)
+           1354 JUMP_BACKWARD           99 (to 1158)
+
+282     >> 1356 LOAD_FAST                9 (plan)
+           1358 LOAD_ATTR                8 (warnings)
+           1378 LOAD_ATTR               11 (NULL|self + append)
+           1398 LOAD_CONST              35 ('partition ')
+           1400 LOAD_FAST                3 (p)
+           1402 LOAD_ATTR               38 (index)
+           1422 LOAD_CONST              11 (1)
+           1424 BINARY_OP                0 (+)
+           1428 FORMAT_VALUE             0
+           1430 LOAD_CONST              36 (': its CHS start (')
+           1432 LOAD_FAST               14 (c)
+           1434 FORMAT_VALUE             0
+           1436 LOAD_CONST              37 ('/')
+           1438 LOAD_FAST               15 (h)
+           1440 FORMAT_VALUE             0
+           1442 LOAD_CONST              37 ('/')
+           1444 LOAD_FAST               16 (s)
+           1446 FORMAT_VALUE             0
+           1448 LOAD_CONST              38 (") doesn't match LBA ")
+
+283        1450 LOAD_FAST                3 (p)
+           1452 LOAD_ATTR               34 (lba)
+           1472 FORMAT_VALUE             0
+           1474 LOAD_CONST              39 (' at ')
+           1476 LOAD_FAST               12 (lh)
+           1478 FORMAT_VALUE             0
+           1480 LOAD_CONST              13 (' heads x ')
+           1482 LOAD_FAST               13 (ls)
+           1484 FORMAT_VALUE             0
+           1486 LOAD_CONST              40 (' sectors; an MBR loader that uses CHS may fail (most use the LBA value)')
+
+282        1488 BUILD_STRING            15
+           1490 CALL                     1
+           1498 POP_TOP
+           1500 JUMP_BACKWARD          172 (to 1158)
+
+277     >> 1502 END_FOR
+
+285        1504 LOAD_FAST                0 (an)
+           1506 LOAD_ATTR                6 (bpb)
+           1526 LOAD_ATTR               40 (hidden)
+           1546 LOAD_FAST                0 (an)
+           1548 LOAD_ATTR                6 (bpb)
+           1568 LOAD_ATTR               34 (lba)
+           1588 COMPARE_OP              55 (!=)
+           1592 POP_JUMP_IF_FALSE       73 (to 1740)
+
+286        1594 LOAD_FAST                9 (plan)
+           1596 LOAD_ATTR                8 (warnings)
+           1616 LOAD_ATTR               11 (NULL|self + append)
+           1636 LOAD_CONST              41 ('boot sector says it starts at sector ')
+           1638 LOAD_FAST                0 (an)
+           1640 LOAD_ATTR                6 (bpb)
+           1660 LOAD_ATTR               40 (hidden)
+           1680 FORMAT_VALUE             0
+           1682 LOAD_CONST              42 (', the partition is at ')
+
+287        1684 LOAD_FAST                0 (an)
+           1686 LOAD_ATTR                6 (bpb)
+           1706 LOAD_ATTR               34 (lba)
+           1726 FORMAT_VALUE             0
+
+286        1728 BUILD_STRING             4
+           1730 CALL                     1
+           1738 POP_TOP
+
+288     >> 1740 LOAD_FAST                9 (plan)
+           1742 RETURN_VALUE
+
+Disassembly of <code object identify_words at 0xdae7000, file "ao486prep\core.py", line 292>:
+              0 MAKE_CELL                5 (ident)
+
+292           2 RESUME                   0
+
+294           4 LOAD_CONST               1 (0)
+              6 BUILD_LIST               1
+              8 LOAD_CONST               2 (256)
+             10 BINARY_OP                5 (*)
+             14 STORE_DEREF              5 (ident)
+
+295          16 LOAD_GLOBAL              1 (NULL + min)
+             26 LOAD_CONST               3 (16383)
+             28 LOAD_FAST                0 (plan)
+             30 LOAD_ATTR                2 (cyl)
+             50 CALL                     2
+             58 STORE_FAST               1 (cyl16)
+
+296          60 LOAD_FAST                0 (plan)
+             62 LOAD_ATTR                4 (capacity)
+             82 STORE_FAST               2 (cap)
+
+298          84 LOAD_CONST              54 (('first', 'int', 'words', 'int', 's', 'str', 'return', 'None'))
+             86 LOAD_CLOSURE             5 (ident)
+             88 BUILD_TUPLE              1
+             90 LOAD_CONST               4 (<code object text at 0x74cdc4c52420, file "ao486prep\core.py", line 298>)
+             92 MAKE_FUNCTION           12 (annotations, closure)
+             94 STORE_FAST               3 (text)
+
+303          96 LOAD_CONST               5 (64)
+             98 LOAD_DEREF               5 (ident)
+            100 LOAD_CONST               1 (0)
+            102 STORE_SUBSCR
+
+304         106 LOAD_FAST                1 (cyl16)
+            108 LOAD_DEREF               5 (ident)
+            110 LOAD_CONST               6 (1)
+            112 STORE_SUBSCR
+
+305         116 LOAD_FAST                0 (plan)
+            118 LOAD_ATTR                6 (heads)
+            138 LOAD_DEREF               5 (ident)
+            140 LOAD_CONST               7 (3)
+            142 STORE_SUBSCR
+
+306         146 LOAD_CONST               8 (512)
+            148 LOAD_FAST                0 (plan)
+            150 LOAD_ATTR                8 (spt)
+            170 BINARY_OP                5 (*)
+            174 LOAD_CONST               9 (65535)
+            176 BINARY_OP                1 (&)
+            180 LOAD_DEREF               5 (ident)
+            182 LOAD_CONST              10 (4)
+            184 STORE_SUBSCR
+
+307         188 LOAD_CONST               8 (512)
+            190 LOAD_DEREF               5 (ident)
+            192 LOAD_CONST              11 (5)
+            194 STORE_SUBSCR
+
+308         198 LOAD_FAST                0 (plan)
+            200 LOAD_ATTR                8 (spt)
+            220 LOAD_DEREF               5 (ident)
+            222 LOAD_CONST              12 (6)
+            224 STORE_SUBSCR
+
+309         228 PUSH_NULL
+            230 LOAD_FAST                3 (text)
+            232 LOAD_CONST              13 (10)
+            234 LOAD_CONST              13 (10)
+            236 LOAD_CONST              14 ('AOHD000')
+            238 CALL                     3
+            246 POP_TOP
+
+310         248 LOAD_CONST              15 ((3, 512, 4))
+            250 UNPACK_SEQUENCE          3
+            254 LOAD_DEREF               5 (ident)
+            256 LOAD_CONST              16 (20)
+            258 STORE_SUBSCR
+            262 LOAD_DEREF               5 (ident)
+            264 LOAD_CONST              17 (21)
+            266 STORE_SUBSCR
+            270 LOAD_DEREF               5 (ident)
+            272 LOAD_CONST              18 (22)
+            274 STORE_SUBSCR
+
+311         278 PUSH_NULL
+            280 LOAD_FAST                3 (text)
+            282 LOAD_CONST              19 (27)
+            284 LOAD_CONST              16 (20)
+            286 LOAD_CONST              20 ('AO Harddrive')
+            288 CALL                     3
+            296 POP_TOP
+
+312         298 LOAD_CONST              21 ((16, 1, 512))
+            300 UNPACK_SEQUENCE          3
+            304 LOAD_DEREF               5 (ident)
+            306 LOAD_CONST              22 (47)
+            308 STORE_SUBSCR
+            312 LOAD_DEREF               5 (ident)
+            314 LOAD_CONST              23 (48)
+            316 STORE_SUBSCR
+            320 LOAD_DEREF               5 (ident)
+            322 LOAD_CONST              24 (49)
+            324 STORE_SUBSCR
+
+313         328 LOAD_CONST              25 ((512, 512, 7))
+            330 UNPACK_SEQUENCE          3
+            334 LOAD_DEREF               5 (ident)
+            336 LOAD_CONST              26 (51)
+            338 STORE_SUBSCR
+            342 LOAD_DEREF               5 (ident)
+            344 LOAD_CONST              27 (52)
+            346 STORE_SUBSCR
+            350 LOAD_DEREF               5 (ident)
+            352 LOAD_CONST              28 (53)
+            354 STORE_SUBSCR
+
+314         358 LOAD_FAST                1 (cyl16)
+            360 LOAD_FAST                0 (plan)
+            362 LOAD_ATTR                6 (heads)
+            382 LOAD_FAST                0 (plan)
+            384 LOAD_ATTR                8 (spt)
+            404 SWAP                     3
+            406 LOAD_DEREF               5 (ident)
+            408 LOAD_CONST              29 (54)
+            410 STORE_SUBSCR
+            414 LOAD_DEREF               5 (ident)
+            416 LOAD_CONST              30 (55)
+            418 STORE_SUBSCR
+            422 LOAD_DEREF               5 (ident)
+            424 LOAD_CONST              31 (56)
+            426 STORE_SUBSCR
+
+315         430 LOAD_FAST                1 (cyl16)
+            432 LOAD_FAST                0 (plan)
+            434 LOAD_ATTR                6 (heads)
+            454 BINARY_OP                5 (*)
+            458 LOAD_FAST                0 (plan)
+            460 LOAD_ATTR                8 (spt)
+            480 BINARY_OP                5 (*)
+            484 STORE_FAST               4 (chs_cap)
+
+316         486 LOAD_FAST                4 (chs_cap)
+            488 LOAD_CONST               9 (65535)
+            490 BINARY_OP                1 (&)
+            494 LOAD_FAST                4 (chs_cap)
+            496 LOAD_CONST              32 (16)
+            498 BINARY_OP                9 (>>)
+            502 LOAD_CONST               9 (65535)
+            504 BINARY_OP                1 (&)
+            508 SWAP                     2
+            510 LOAD_DEREF               5 (ident)
+            512 LOAD_CONST              33 (57)
+            514 STORE_SUBSCR
+            518 LOAD_DEREF               5 (ident)
+            520 LOAD_CONST              34 (58)
+            522 STORE_SUBSCR
+
+317         526 LOAD_FAST                2 (cap)
+            528 LOAD_CONST               9 (65535)
+            530 BINARY_OP                1 (&)
+            534 LOAD_FAST                2 (cap)
+            536 LOAD_CONST              32 (16)
+            538 BINARY_OP                9 (>>)
+            542 LOAD_CONST               9 (65535)
+            544 BINARY_OP                1 (&)
+            548 SWAP                     2
+            550 LOAD_DEREF               5 (ident)
+            552 LOAD_CONST              35 (60)
+            554 STORE_SUBSCR
+            558 LOAD_DEREF               5 (ident)
+            560 LOAD_CONST              36 (61)
+            562 STORE_SUBSCR
+
+318         566 BUILD_LIST               0
+            568 LOAD_CONST              37 ((120, 120, 120, 120))
+            570 LIST_EXTEND              1
+            572 LOAD_DEREF               5 (ident)
+            574 LOAD_CONST              38 (65)
+            576 LOAD_CONST              39 (69)
+            578 STORE_SLICE
+
+319         580 LOAD_CONST              40 (126)
+            582 LOAD_DEREF               5 (ident)
+            584 LOAD_CONST              41 (80)
+            586 STORE_SUBSCR
+
+320         590 LOAD_CONST              42 (16384)
+            592 LOAD_DEREF               5 (ident)
+            594 LOAD_CONST              43 (82)
+            596 STORE_SUBSCR
+
+321         600 LOAD_CONST              44 (29696)
+            602 LOAD_DEREF               5 (ident)
+            604 LOAD_CONST              45 (83)
+            606 STORE_SUBSCR
+
+322         610 LOAD_CONST              42 (16384)
+            612 LOAD_DEREF               5 (ident)
+            614 LOAD_CONST              46 (84)
+            616 STORE_SUBSCR
+
+323         620 LOAD_CONST              42 (16384)
+            622 LOAD_DEREF               5 (ident)
+            624 LOAD_CONST              47 (85)
+            626 STORE_SUBSCR
+
+324         630 LOAD_CONST              44 (29696)
+            632 LOAD_DEREF               5 (ident)
+            634 LOAD_CONST              48 (86)
+            636 STORE_SUBSCR
+
+325         640 LOAD_CONST              42 (16384)
+            642 LOAD_DEREF               5 (ident)
+            644 LOAD_CONST              49 (87)
+            646 STORE_SUBSCR
+
+326         650 LOAD_CONST              50 (24577)
+            652 LOAD_DEREF               5 (ident)
+            654 LOAD_CONST              51 (93)
+            656 STORE_SUBSCR
+
+327         660 LOAD_FAST                2 (cap)
+            662 LOAD_CONST               9 (65535)
+            664 BINARY_OP                1 (&)
+            668 LOAD_FAST                2 (cap)
+            670 LOAD_CONST              32 (16)
+            672 BINARY_OP                9 (>>)
+            676 LOAD_CONST               9 (65535)
+            678 BINARY_OP                1 (&)
+            682 SWAP                     2
+            684 LOAD_DEREF               5 (ident)
+            686 LOAD_CONST              52 (100)
+            688 STORE_SUBSCR
+            692 LOAD_DEREF               5 (ident)
+            694 LOAD_CONST              53 (101)
+            696 STORE_SUBSCR
+
+328         700 LOAD_DEREF               5 (ident)
+            702 RETURN_VALUE
+
+Disassembly of <code object text at 0x74cdc4c52420, file "ao486prep\core.py", line 298>:
+              0 COPY_FREE_VARS           1
+
+298           2 RESUME                   0
+
+299           4 LOAD_FAST                2 (s)
+              6 LOAD_ATTR                1 (NULL|self + ljust)
+             26 LOAD_FAST                1 (words)
+             28 LOAD_CONST               1 (2)
+             30 BINARY_OP                5 (*)
+             34 CALL                     1
+             42 STORE_FAST               2 (s)
+
+300          44 LOAD_GLOBAL              3 (NULL + range)
+             54 LOAD_FAST                1 (words)
+             56 CALL                     1
+             64 GET_ITER
+        >>   66 FOR_ITER                49 (to 168)
+             70 STORE_FAST               3 (i)
+
+301          72 LOAD_GLOBAL              5 (NULL + ord)
+             82 LOAD_FAST                2 (s)
+             84 LOAD_CONST               1 (2)
+             86 LOAD_FAST                3 (i)
+             88 BINARY_OP                5 (*)
+             92 BINARY_SUBSCR
+             96 CALL                     1
+            104 LOAD_CONST               2 (8)
+            106 BINARY_OP                3 (<<)
+            110 LOAD_GLOBAL              5 (NULL + ord)
+            120 LOAD_FAST                2 (s)
+            122 LOAD_CONST               1 (2)
+            124 LOAD_FAST                3 (i)
+            126 BINARY_OP                5 (*)
+            130 LOAD_CONST               3 (1)
+            132 BINARY_OP                0 (+)
+            136 BINARY_SUBSCR
+            140 CALL                     1
+            148 BINARY_OP                7 (|)
+            152 LOAD_DEREF               4 (ident)
+            154 LOAD_FAST                0 (first)
+            156 LOAD_FAST                3 (i)
+            158 BINARY_OP                0 (+)
+            162 STORE_SUBSCR
+            166 JUMP_BACKWARD           51 (to 66)
+
+300     >>  168 END_FOR
+            170 RETURN_CONST             0 (None)
+
+Disassembly of <code object _bcd at 0x74cdc4caf210, file "ao486prep\core.py", line 331>:
+331           0 RESUME                   0
+
+332           2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (10)
+              6 BINARY_OP                2 (//)
+             10 LOAD_CONST               2 (4)
+             12 BINARY_OP                3 (<<)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               1 (10)
+             20 BINARY_OP                6 (%)
+             24 BINARY_OP                7 (|)
+             28 RETURN_VALUE
+
+Disassembly of <code object build_config at 0xdcfa100, file "ao486prep\core.py", line 335>:
+335           0 RESUME                   0
+
+336           2 LOAD_GLOBAL              0 (MIN_RAM_MB)
+             12 LOAD_FAST                1 (ram_mb)
+             14 SWAP                     2
+             16 COPY                     2
+             18 COMPARE_OP              26 (<=)
+             22 POP_JUMP_IF_FALSE        9 (to 42)
+             24 LOAD_GLOBAL              2 (MAX_RAM_MB)
+             34 COMPARE_OP              26 (<=)
+             38 POP_JUMP_IF_TRUE        28 (to 96)
+             40 JUMP_FORWARD             1 (to 44)
+        >>   42 POP_TOP
+
+337     >>   44 LOAD_GLOBAL              5 (NULL + PrepError)
+             54 LOAD_CONST               1 ('RAM must be ')
+             56 LOAD_GLOBAL              0 (MIN_RAM_MB)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               2 ('..')
+             70 LOAD_GLOBAL              2 (MAX_RAM_MB)
+             80 FORMAT_VALUE             0
+             82 LOAD_CONST               3 (' MB (the core addresses 32 MB)')
+             84 BUILD_STRING             5
+             86 CALL                     1
+             94 RAISE_VARARGS            1
+
+338     >>   96 LOAD_FAST                2 (date)
+             98 COPY                     1
+            100 POP_JUMP_IF_TRUE        30 (to 162)
+            102 POP_TOP
+            104 LOAD_GLOBAL              6 (_dt)
+            114 LOAD_ATTR                8 (date)
+            134 LOAD_ATTR               11 (NULL|self + today)
+            154 CALL                     0
+        >>  162 STORE_FAST               2 (date)
+
+341         164 LOAD_GLOBAL             13 (NULL + min)
+            174 LOAD_FAST                1 (ram_mb)
+            176 LOAD_CONST               4 (1)
+            178 BINARY_OP               10 (-)
+            182 LOAD_CONST               5 (1024)
+            184 BINARY_OP                5 (*)
+            188 LOAD_CONST               6 (65472)
+            190 CALL                     2
+            198 STORE_FAST               3 (ext_kb)
+
+342         200 LOAD_GLOBAL             15 (NULL + max)
+            210 LOAD_CONST               7 (0)
+            212 LOAD_FAST                1 (ram_mb)
+            214 LOAD_CONST               8 (16)
+            216 BINARY_OP               10 (-)
+            220 LOAD_CONST               8 (16)
+            222 BINARY_OP                5 (*)
+            226 CALL                     2
+            234 STORE_FAST               4 (hi_64k)
+
+344         236 LOAD_CONST               9 ((21, 128))
+            238 LOAD_CONST              10 ((22, 2))
+
+345         240 LOAD_CONST              11 (23)
+            242 LOAD_FAST                3 (ext_kb)
+            244 LOAD_CONST              12 (255)
+            246 BINARY_OP                1 (&)
+            250 BUILD_TUPLE              2
+            252 LOAD_CONST              13 (24)
+            254 LOAD_FAST                3 (ext_kb)
+            256 LOAD_CONST              14 (8)
+            258 BINARY_OP                9 (>>)
+            262 BUILD_TUPLE              2
+
+346         264 LOAD_CONST              15 (48)
+            266 LOAD_FAST                3 (ext_kb)
+            268 LOAD_CONST              12 (255)
+            270 BINARY_OP                1 (&)
+            274 BUILD_TUPLE              2
+            276 LOAD_CONST              16 (49)
+            278 LOAD_FAST                3 (ext_kb)
+            280 LOAD_CONST              14 (8)
+            282 BINARY_OP                9 (>>)
+            286 BUILD_TUPLE              2
+
+347         288 LOAD_CONST              17 (52)
+            290 LOAD_FAST                4 (hi_64k)
+            292 LOAD_CONST              12 (255)
+            294 BINARY_OP                1 (&)
+            298 BUILD_TUPLE              2
+            300 LOAD_CONST              18 (53)
+            302 LOAD_FAST                4 (hi_64k)
+            304 LOAD_CONST              14 (8)
+            306 BINARY_OP                9 (>>)
+            310 BUILD_TUPLE              2
+
+348         312 LOAD_CONST              19 ((20, 37))
+
+349         314 LOAD_CONST              20 ((16, 32))
+
+350         316 LOAD_CONST              21 ((18, 240))
+            318 LOAD_CONST              22 ((25, 47))
+
+352         320 LOAD_CONST              23 (57)
+            322 LOAD_FAST                0 (plan)
+            324 LOAD_ATTR               16 (translation)
+            344 LOAD_CONST              24 (3)
+            346 BINARY_OP                1 (&)
+            350 LOAD_GLOBAL             18 (TRANSLATION_LBA)
+            360 LOAD_CONST              25 (4)
+            362 BINARY_OP                3 (<<)
+            366 BINARY_OP                7 (|)
+            370 BUILD_TUPLE              2
+
+353         372 LOAD_CONST              26 ((13, 128))
+
+354         374 LOAD_CONST              27 (9)
+            376 LOAD_GLOBAL             21 (NULL + _bcd)
+            386 LOAD_FAST                2 (date)
+            388 LOAD_ATTR               22 (year)
+            408 LOAD_CONST              28 (100)
+            410 BINARY_OP                6 (%)
+            414 CALL                     1
+            422 BUILD_TUPLE              2
+            424 LOAD_CONST              14 (8)
+            426 LOAD_GLOBAL             21 (NULL + _bcd)
+            436 LOAD_FAST                2 (date)
+            438 LOAD_ATTR               24 (month)
+            458 CALL                     1
+            466 BUILD_TUPLE              2
+            468 LOAD_CONST              29 (7)
+            470 LOAD_GLOBAL             21 (NULL + _bcd)
+            480 LOAD_FAST                2 (date)
+            482 LOAD_ATTR               26 (day)
+            502 CALL                     1
+            510 BUILD_TUPLE              2
+
+355         512 LOAD_CONST              30 (50)
+            514 LOAD_GLOBAL             21 (NULL + _bcd)
+            524 LOAD_FAST                2 (date)
+            526 LOAD_ATTR               22 (year)
+            546 LOAD_CONST              28 (100)
+            548 BINARY_OP                2 (//)
+            552 CALL                     1
+            560 BUILD_TUPLE              2
+
+343         562 BUILD_LIST              18
+            564 STORE_FAST               5 (cmos)
+
+357         566 LOAD_FAST                5 (cmos)
+            568 GET_ITER
+            570 LOAD_FAST_AND_CLEAR      6 (r)
+            572 LOAD_FAST_AND_CLEAR      7 (v)
+            574 SWAP                     3
+            576 BUILD_LIST               0
+            578 SWAP                     2
+        >>  580 FOR_ITER                12 (to 608)
+            584 UNPACK_SEQUENCE          2
+            588 STORE_FAST               6 (r)
+            590 STORE_FAST               7 (v)
+            592 LOAD_CONST              31 (62464)
+            594 LOAD_FAST                6 (r)
+            596 BINARY_OP                0 (+)
+            600 LOAD_FAST                7 (v)
+            602 BUILD_TUPLE              2
+            604 LIST_APPEND              2
+            606 JUMP_BACKWARD           14 (to 580)
+        >>  608 END_FOR
+            610 STORE_FAST               8 (pairs)
+            612 STORE_FAST               6 (r)
+            614 STORE_FAST               7 (v)
+
+358         616 LOAD_FAST                8 (pairs)
+            618 LOAD_CONST              32 (61441)
+            620 LOAD_FAST                0 (plan)
+            622 LOAD_ATTR               28 (cyl)
+            642 BUILD_TUPLE              2
+            644 LOAD_CONST              33 (61442)
+            646 LOAD_FAST                0 (plan)
+            648 LOAD_ATTR               30 (heads)
+            668 BUILD_TUPLE              2
+            670 LOAD_CONST              34 (61443)
+            672 LOAD_FAST                0 (plan)
+            674 LOAD_ATTR               32 (spt)
+            694 BUILD_TUPLE              2
+
+359         696 LOAD_CONST              35 (61444)
+            698 LOAD_FAST                0 (plan)
+            700 LOAD_ATTR               30 (heads)
+            720 LOAD_FAST                0 (plan)
+            722 LOAD_ATTR               32 (spt)
+            742 BINARY_OP                5 (*)
+            746 BUILD_TUPLE              2
+            748 LOAD_CONST              36 (61445)
+            750 LOAD_FAST                0 (plan)
+            752 LOAD_ATTR               34 (media_sectors)
+            772 BUILD_TUPLE              2
+            774 LOAD_CONST              37 (61446)
+            776 LOAD_GLOBAL             36 (HDD_FIRST)
+            786 BUILD_TUPLE              2
+
+358         788 BUILD_LIST               6
+            790 BINARY_OP               13 (+=)
+            794 STORE_FAST               8 (pairs)
+
+360         796 LOAD_GLOBAL             39 (NULL + identify_words)
+            806 LOAD_FAST                0 (plan)
+            808 CALL                     1
+            816 STORE_FAST               9 (ident)
+
+361         818 LOAD_FAST                8 (pairs)
+            820 LOAD_GLOBAL             41 (NULL + range)
+            830 LOAD_CONST              38 (128)
+            832 CALL                     1
+            840 GET_ITER
+            842 LOAD_FAST_AND_CLEAR     10 (i)
+            844 SWAP                     2
+            846 BUILD_LIST               0
+            848 SWAP                     2
+        >>  850 FOR_ITER                27 (to 908)
+            854 STORE_FAST              10 (i)
+            856 LOAD_CONST              39 (61440)
+            858 LOAD_FAST                9 (ident)
+            860 LOAD_CONST              40 (2)
+            862 LOAD_FAST               10 (i)
+            864 BINARY_OP                5 (*)
+            868 LOAD_CONST               4 (1)
+            870 BINARY_OP                0 (+)
+            874 BINARY_SUBSCR
+            878 LOAD_CONST               8 (16)
+            880 BINARY_OP                3 (<<)
+            884 LOAD_FAST                9 (ident)
+            886 LOAD_CONST              40 (2)
+            888 LOAD_FAST               10 (i)
+            890 BINARY_OP                5 (*)
+            894 BINARY_SUBSCR
+            898 BINARY_OP                7 (|)
+            902 BUILD_TUPLE              2
+            904 LIST_APPEND              2
+            906 JUMP_BACKWARD           29 (to 850)
+        >>  908 END_FOR
+            910 SWAP                     2
+            912 STORE_FAST              10 (i)
+            914 BINARY_OP               13 (+=)
+            918 STORE_FAST               8 (pairs)
+
+362         920 LOAD_FAST                8 (pairs)
+            922 RETURN_VALUE
+        >>  924 SWAP                     2
+            926 POP_TOP
+
+357         928 SWAP                     3
+            930 STORE_FAST               7 (v)
+            932 STORE_FAST               6 (r)
+            934 RERAISE                  0
+        >>  936 SWAP                     2
+            938 POP_TOP
+
+361         940 SWAP                     2
+            942 STORE_FAST              10 (i)
+            944 RERAISE                  0
+ExceptionTable:
+  576 to 608 -> 924 [3]
+  846 to 908 -> 936 [3]
+
+Disassembly of <code object serialize_config at 0x74cdc57df2d0, file "ao486prep\core.py", line 365>:
+365           0 RESUME                   0
+
+366           2 LOAD_CONST               1 (b'')
+              4 LOAD_ATTR                1 (NULL|self + join)
+             24 LOAD_CONST               2 (<code object <genexpr> at 0x74cdc4cccdb0, file "ao486prep\core.py", line 366>)
+             26 MAKE_FUNCTION            0
+             28 LOAD_FAST                0 (pairs)
+             30 GET_ITER
+             32 CALL                     0
+             40 CALL                     1
+             48 LOAD_GLOBAL              3 (NULL + struct)
+             58 LOAD_ATTR                4 (pack)
+             78 LOAD_CONST               3 ('<I')
+             80 LOAD_CONST               4 (0)
+             82 CALL                     2
+             90 BINARY_OP                0 (+)
+             94 STORE_FAST               1 (out)
+
+367          96 LOAD_GLOBAL              7 (NULL + len)
+            106 LOAD_FAST                1 (out)
+            108 CALL                     1
+            116 LOAD_GLOBAL              8 (CFG_SECTORS)
+            126 LOAD_GLOBAL             10 (SECTOR)
+            136 BINARY_OP                5 (*)
+            140 COMPARE_OP              68 (>)
+            144 POP_JUMP_IF_FALSE       11 (to 168)
+
+368         146 LOAD_GLOBAL             13 (NULL + PrepError)
+            156 LOAD_CONST               5 ('config stream does not fit in 3 sectors')
+            158 CALL                     1
+            166 RAISE_VARARGS            1
+
+369     >>  168 LOAD_FAST                1 (out)
+            170 LOAD_ATTR               15 (NULL|self + ljust)
+            190 LOAD_GLOBAL              8 (CFG_SECTORS)
+            200 LOAD_GLOBAL             10 (SECTOR)
+            210 BINARY_OP                5 (*)
+            214 LOAD_CONST               6 (b'\x00')
+            216 CALL                     2
+            224 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x74cdc4cccdb0, file "ao486prep\core.py", line 366>:
+366           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                36 (to 84)
+             12 UNPACK_SEQUENCE          2
+             16 STORE_FAST               1 (a)
+             18 STORE_FAST               2 (v)
+             20 LOAD_GLOBAL              1 (NULL + struct)
+             30 LOAD_ATTR                2 (pack)
+             50 LOAD_CONST               0 ('<II')
+             52 LOAD_FAST                1 (a)
+             54 LOAD_CONST               1 (4294967295)
+             56 BINARY_OP                1 (&)
+             60 LOAD_FAST                2 (v)
+             62 LOAD_CONST               1 (4294967295)
+             64 BINARY_OP                1 (&)
+             68 CALL                     3
+             76 YIELD_VALUE              1
+             78 RESUME                   1
+             80 POP_TOP
+             82 JUMP_BACKWARD           38 (to 8)
+        >>   84 END_FOR
+             86 RETURN_CONST             2 (None)
+        >>   88 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             90 RERAISE                  1
+ExceptionTable:
+  4 to 86 -> 88 [0] lasti
+
+Disassembly of <code object parse_config at 0x74cdc4cf41c0, file "ao486prep\core.py", line 372>:
+372           0 RESUME                   0
+
+373           2 BUILD_LIST               0
+              4 STORE_FAST               1 (pairs)
+
+374           6 LOAD_GLOBAL              1 (NULL + range)
+             16 LOAD_CONST               1 (0)
+             18 LOAD_GLOBAL              3 (NULL + len)
+             28 LOAD_FAST                0 (raw)
+             30 CALL                     1
+             38 LOAD_CONST               2 (7)
+             40 BINARY_OP               10 (-)
+             44 LOAD_CONST               3 (8)
+             46 CALL                     3
+             54 GET_ITER
+        >>   56 FOR_ITER                70 (to 200)
+             60 STORE_FAST               2 (i)
+
+375          62 LOAD_GLOBAL              5 (NULL + struct)
+             72 LOAD_ATTR                6 (unpack)
+             92 LOAD_CONST               4 ('<II')
+             94 LOAD_FAST                0 (raw)
+             96 LOAD_FAST                2 (i)
+             98 LOAD_FAST                2 (i)
+            100 LOAD_CONST               3 (8)
+            102 BINARY_OP                0 (+)
+            106 BINARY_SLICE
+            108 CALL                     2
+            116 UNPACK_SEQUENCE          2
+            120 STORE_FAST               3 (a)
+            122 STORE_FAST               4 (v)
+
+376         124 LOAD_FAST                3 (a)
+            126 LOAD_CONST               1 (0)
+            128 COMPARE_OP              40 (==)
+            132 POP_JUMP_IF_FALSE        4 (to 142)
+
+377         134 LOAD_FAST                1 (pairs)
+            136 SWAP                     2
+            138 POP_TOP
+            140 RETURN_VALUE
+
+378     >>  142 LOAD_FAST                3 (a)
+            144 LOAD_CONST               5 (16)
+            146 BINARY_OP                9 (>>)
+            150 POP_JUMP_IF_FALSE        4 (to 160)
+
+379         152 BUILD_LIST               0
+            154 SWAP                     2
+            156 POP_TOP
+            158 RETURN_VALUE
+
+380     >>  160 LOAD_FAST                1 (pairs)
+            162 LOAD_ATTR                9 (NULL|self + append)
+            182 LOAD_FAST                3 (a)
+            184 LOAD_FAST                4 (v)
+            186 BUILD_TUPLE              2
+            188 CALL                     1
+            196 POP_TOP
+            198 JUMP_BACKWARD           72 (to 56)
+
+374     >>  200 END_FOR
+
+381         202 BUILD_LIST               0
+            204 RETURN_VALUE
+
+Disassembly of <code object load_bios at 0xdcfa580, file "ao486prep\core.py", line 385>:
+385           0 RESUME                   0
+
+388           2 LOAD_FAST                2 (template)
+              4 POP_JUMP_IF_FALSE      125 (to 256)
+
+389           6 LOAD_GLOBAL              1 (NULL + open)
+             16 LOAD_FAST                2 (template)
+             18 LOAD_CONST               1 ('rb')
+             20 CALL                     2
+             28 BEFORE_WITH
+             30 STORE_FAST               3 (f)
+
+390          32 LOAD_GLOBAL              2 (os)
+             42 LOAD_ATTR                4 (path)
+             62 LOAD_ATTR                7 (NULL|self + getsize)
+             82 LOAD_FAST                2 (template)
+             84 CALL                     1
+             92 STORE_FAST               4 (size)
+
+391          94 LOAD_GLOBAL              9 (NULL + _looks_like_ao486)
+            104 LOAD_FAST                3 (f)
+            106 LOAD_FAST                4 (size)
+            108 CALL                     2
+            116 POP_JUMP_IF_TRUE        14 (to 146)
+
+392         118 LOAD_GLOBAL             11 (NULL + PrepError)
+            128 LOAD_FAST                2 (template)
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               2 (' is not an ao486 boot image (AO486.VHD)')
+            134 BUILD_STRING             2
+            136 CALL                     1
+            144 RAISE_VARARGS            1
+
+393     >>  146 LOAD_FAST                3 (f)
+            148 LOAD_ATTR               13 (NULL|self + seek)
+            168 LOAD_CONST               3 (0)
+            170 CALL                     1
+            178 POP_TOP
+
+394         180 LOAD_FAST                3 (f)
+            182 LOAD_ATTR               15 (NULL|self + read)
+            202 LOAD_GLOBAL             16 (CFG_FIRST)
+            212 LOAD_GLOBAL             18 (SECTOR)
+            222 BINARY_OP                5 (*)
+            226 CALL                     1
+            234 STORE_FAST               5 (area)
+
+389         236 LOAD_CONST               4 (None)
+            238 LOAD_CONST               4 (None)
+            240 LOAD_CONST               4 (None)
+            242 CALL                     2
+            250 POP_TOP
+
+395         252 LOAD_FAST                5 (area)
+            254 RETURN_VALUE
+
+396     >>  256 LOAD_FAST                0 (bios)
+            258 POP_JUMP_IF_FALSE        2 (to 264)
+            260 LOAD_FAST                1 (vgabios)
+            262 POP_JUMP_IF_TRUE        11 (to 286)
+
+397     >>  264 LOAD_GLOBAL             11 (NULL + PrepError)
+            274 LOAD_CONST               5 ('BIOS files needed: boot0.rom (system BIOS) and boot1.rom (VGA BIOS), or an existing AO486.VHD to copy them from')
+            276 CALL                     1
+            284 RAISE_VARARGS            1
+
+399     >>  286 LOAD_GLOBAL              1 (NULL + open)
+            296 LOAD_FAST                0 (bios)
+            298 LOAD_CONST               1 ('rb')
+            300 CALL                     2
+            308 LOAD_ATTR               15 (NULL|self + read)
+            328 CALL                     0
+            336 STORE_FAST               6 (b0)
+
+400         338 LOAD_GLOBAL              1 (NULL + open)
+            348 LOAD_FAST                1 (vgabios)
+            350 LOAD_CONST               1 ('rb')
+            352 CALL                     2
+            360 LOAD_ATTR               15 (NULL|self + read)
+            380 CALL                     0
+            388 STORE_FAST               7 (b1)
+
+401         390 LOAD_FAST                6 (b0)
+            392 POP_JUMP_IF_FALSE       25 (to 444)
+            394 LOAD_GLOBAL             21 (NULL + len)
+            404 LOAD_FAST                6 (b0)
+            406 CALL                     1
+            414 LOAD_GLOBAL             22 (BIOS_SECTORS)
+            424 LOAD_GLOBAL             18 (SECTOR)
+            434 BINARY_OP                5 (*)
+            438 COMPARE_OP              68 (>)
+            442 POP_JUMP_IF_FALSE       26 (to 496)
+
+402     >>  444 LOAD_GLOBAL             11 (NULL + PrepError)
+            454 LOAD_FAST                0 (bios)
+            456 FORMAT_VALUE             0
+            458 LOAD_CONST               6 (': system BIOS must be 1..64 KB (is ')
+            460 LOAD_GLOBAL             21 (NULL + len)
+            470 LOAD_FAST                6 (b0)
+            472 CALL                     1
+            480 FORMAT_VALUE             0
+            482 LOAD_CONST               7 (' bytes)')
+            484 BUILD_STRING             4
+            486 CALL                     1
+            494 RAISE_VARARGS            1
+
+403     >>  496 LOAD_GLOBAL             21 (NULL + len)
+            506 LOAD_FAST                7 (b1)
+            508 CALL                     1
+            516 LOAD_GLOBAL             24 (VGA_SECTORS)
+            526 LOAD_GLOBAL             18 (SECTOR)
+            536 BINARY_OP                5 (*)
+            540 COMPARE_OP              68 (>)
+            544 POP_JUMP_IF_FALSE       26 (to 598)
+
+404         546 LOAD_GLOBAL             11 (NULL + PrepError)
+            556 LOAD_FAST                1 (vgabios)
+            558 FORMAT_VALUE             0
+            560 LOAD_CONST               8 (': VGA BIOS must be at most 32 KB (is ')
+            562 LOAD_GLOBAL             21 (NULL + len)
+            572 LOAD_FAST                7 (b1)
+            574 CALL                     1
+            582 FORMAT_VALUE             0
+            584 LOAD_CONST               7 (' bytes)')
+            586 BUILD_STRING             4
+            588 CALL                     1
+            596 RAISE_VARARGS            1
+
+405     >>  598 LOAD_FAST                7 (b1)
+            600 LOAD_CONST               4 (None)
+            602 LOAD_CONST               9 (2)
+            604 BINARY_SLICE
+            606 LOAD_CONST              10 (b'U\xaa')
+            608 COMPARE_OP              55 (!=)
+            612 POP_JUMP_IF_FALSE       46 (to 706)
+
+406         614 LOAD_GLOBAL             11 (NULL + PrepError)
+            624 LOAD_FAST                1 (vgabios)
+            626 FORMAT_VALUE             0
+            628 LOAD_CONST              11 (': not a VGA BIOS (no 55 AA signature) - swapped with ')
+            630 LOAD_GLOBAL              2 (os)
+            640 LOAD_ATTR                4 (path)
+            660 LOAD_ATTR               27 (NULL|self + basename)
+            680 LOAD_FAST                0 (bios)
+            682 CALL                     1
+            690 FORMAT_VALUE             0
+            692 LOAD_CONST              12 ('?')
+            694 BUILD_STRING             4
+            696 CALL                     1
+            704 RAISE_VARARGS            1
+
+408     >>  706 LOAD_FAST                6 (b0)
+            708 LOAD_ATTR               29 (NULL|self + ljust)
+            728 LOAD_GLOBAL             22 (BIOS_SECTORS)
+            738 LOAD_GLOBAL             18 (SECTOR)
+            748 BINARY_OP                5 (*)
+            752 LOAD_CONST              13 (b'\x00')
+            754 CALL                     2
+            762 LOAD_FAST                7 (b1)
+            764 LOAD_ATTR               29 (NULL|self + ljust)
+            784 LOAD_GLOBAL             24 (VGA_SECTORS)
+            794 LOAD_GLOBAL             18 (SECTOR)
+            804 BINARY_OP                5 (*)
+            808 LOAD_CONST              13 (b'\x00')
+            810 CALL                     2
+            818 BINARY_OP                0 (+)
+            822 RETURN_VALUE
+
+389     >>  824 PUSH_EXC_INFO
+            826 WITH_EXCEPT_START
+            828 POP_JUMP_IF_TRUE         1 (to 832)
+            830 RERAISE                  2
+        >>  832 POP_TOP
+            834 POP_EXCEPT
+            836 POP_TOP
+            838 POP_TOP
+
+395         840 LOAD_FAST_CHECK          5 (area)
+            842 RETURN_VALUE
+        >>  844 COPY                     3
+            846 POP_EXCEPT
+            848 RERAISE                  1
+ExceptionTable:
+  30 to 234 -> 824 [1] lasti
+  824 to 832 -> 844 [3] lasti
+
+Disassembly of <code object find_bios_near at 0x74cdc57bb290, file "ao486prep\core.py", line 411>:
+411           0 RESUME                   0
+
+412           2 LOAD_FAST                0 (dirs)
+              4 GET_ITER
+        >>    6 FOR_ITER               138 (to 286)
+             10 STORE_FAST               1 (d)
+
+413          12 LOAD_FAST                1 (d)
+             14 POP_JUMP_IF_TRUE         1 (to 18)
+
+414          16 JUMP_BACKWARD            6 (to 6)
+
+415     >>   18 LOAD_GLOBAL              0 (os)
+             28 LOAD_ATTR                2 (path)
+             48 LOAD_ATTR                5 (NULL|self + join)
+             68 LOAD_FAST                1 (d)
+             70 LOAD_CONST               1 ('boot0.rom')
+             72 CALL                     2
+             80 LOAD_GLOBAL              0 (os)
+             90 LOAD_ATTR                2 (path)
+            110 LOAD_ATTR                5 (NULL|self + join)
+            130 LOAD_FAST                1 (d)
+            132 LOAD_CONST               2 ('boot1.rom')
+            134 CALL                     2
+            142 STORE_FAST               3 (b1)
+            144 STORE_FAST               2 (b0)
+
+416         146 LOAD_GLOBAL              0 (os)
+            156 LOAD_ATTR                2 (path)
+            176 LOAD_ATTR                7 (NULL|self + isfile)
+            196 LOAD_FAST                2 (b0)
+            198 CALL                     1
+            206 POP_JUMP_IF_TRUE         1 (to 210)
+            208 JUMP_BACKWARD          102 (to 6)
+        >>  210 LOAD_GLOBAL              0 (os)
+            220 LOAD_ATTR                2 (path)
+            240 LOAD_ATTR                7 (NULL|self + isfile)
+            260 LOAD_FAST                3 (b1)
+            262 CALL                     1
+            270 POP_JUMP_IF_TRUE         1 (to 274)
+            272 JUMP_BACKWARD          134 (to 6)
+
+417     >>  274 LOAD_FAST                2 (b0)
+            276 LOAD_FAST                3 (b1)
+            278 BUILD_TUPLE              2
+            280 SWAP                     2
+            282 POP_TOP
+            284 RETURN_VALUE
+
+412     >>  286 END_FOR
+
+418         288 RETURN_CONST             3 ((None, None))
+
+Disassembly of <code object Report at 0x74cdc4cc1330, file "ao486prep\core.py", line 422>:
+422           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Report')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+424          12 LOAD_CONST               1 ('Source')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('source')
+             18 STORE_SUBSCR
+
+425          22 LOAD_CONST               3 ('Analysis')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               4 ('analysis')
+             28 STORE_SUBSCR
+
+426          32 LOAD_CONST               5 ('Plan')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               6 ('plan')
+             38 STORE_SUBSCR
+
+427          42 LOAD_CONST               7 ('int')
+             44 LOAD_NAME                3 (__annotations__)
+             46 LOAD_CONST               8 ('ram_mb')
+             48 STORE_SUBSCR
+
+429          52 LOAD_CONST              11 (('return', 'List[str]'))
+             54 LOAD_CONST               9 (<code object lines at 0xdcfb3b0, file "ao486prep\core.py", line 429>)
+             56 MAKE_FUNCTION            4 (annotations)
+             58 STORE_NAME               4 (lines)
+             60 RETURN_CONST            10 (None)
+
+Disassembly of <code object lines at 0xdcfb3b0, file "ao486prep\core.py", line 429>:
+429           0 RESUME                   0
+
+430           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (source)
+             24 LOAD_FAST                0 (self)
+             26 LOAD_ATTR                2 (analysis)
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (plan)
+             68 STORE_FAST               3 (p)
+             70 STORE_FAST               2 (a)
+             72 STORE_FAST               1 (s)
+
+431          74 LOAD_CONST               1 ('Input      : ')
+             76 LOAD_FAST                1 (s)
+             78 LOAD_ATTR                6 (path)
+             98 FORMAT_VALUE             0
+            100 BUILD_STRING             2
+
+432         102 LOAD_CONST               2 ('Format     : ')
+            104 LOAD_CONST               3 ('raw disk image')
+
+433         106 LOAD_CONST               4 ('fixed Microsoft VHD (footer ignored)')
+
+434         108 LOAD_CONST               5 ('already an AO486.VHD - re-preparing its hard disk')
+
+432         110 LOAD_CONST               6 (('raw', 'raw+vhd-footer', 'ao486'))
+            112 BUILD_CONST_KEY_MAP      3
+
+434         114 LOAD_FAST                1 (s)
+            116 LOAD_ATTR                8 (kind)
+
+432         136 BINARY_SUBSCR
+            140 BINARY_OP                0 (+)
+
+435         144 LOAD_CONST               7 ('Disk size  : ')
+            146 LOAD_FAST                1 (s)
+            148 LOAD_ATTR               10 (sectors)
+            168 FORMAT_VALUE             0
+            170 LOAD_CONST               8 (' sectors (')
+            172 LOAD_FAST                1 (s)
+            174 LOAD_ATTR               10 (sectors)
+            194 LOAD_CONST               9 (512)
+            196 BINARY_OP                5 (*)
+            200 LOAD_CONST              10 (1048576)
+            202 BINARY_OP               11 (/)
+            206 LOAD_CONST              11 ('.1f')
+            208 FORMAT_VALUE             4 (with format)
+            210 LOAD_CONST              12 (' MB)')
+            212 BUILD_STRING             5
+
+431         214 BUILD_LIST               3
+            216 STORE_FAST               4 (out)
+
+436         218 LOAD_FAST                2 (a)
+            220 LOAD_ATTR               12 (partitions)
+            240 GET_ITER
+        >>  242 FOR_ITER               100 (to 446)
+            246 STORE_FAST               5 (prt)
+
+437         248 LOAD_FAST                4 (out)
+            250 LOAD_ATTR               15 (NULL|self + append)
+            270 LOAD_CONST              13 ('Partition ')
+            272 LOAD_FAST                5 (prt)
+            274 LOAD_ATTR               16 (index)
+            294 LOAD_CONST              14 (1)
+            296 BINARY_OP                0 (+)
+            300 FORMAT_VALUE             0
+            302 LOAD_CONST              15 (': type ')
+            304 LOAD_FAST                5 (prt)
+            306 LOAD_ATTR               18 (ptype)
+            326 LOAD_CONST              16 ('02X')
+            328 FORMAT_VALUE             4 (with format)
+            330 LOAD_CONST              17 ('h')
+            332 LOAD_FAST                5 (prt)
+            334 LOAD_ATTR               20 (boot)
+            354 POP_JUMP_IF_FALSE        2 (to 360)
+            356 LOAD_CONST              18 (' (boot)')
+            358 JUMP_FORWARD             1 (to 362)
+        >>  360 LOAD_CONST              19 ('')
+        >>  362 FORMAT_VALUE             0
+            364 LOAD_CONST              20 (', LBA ')
+
+438         366 LOAD_FAST                5 (prt)
+            368 LOAD_ATTR               22 (lba)
+            388 FORMAT_VALUE             0
+            390 LOAD_CONST              21 (', ')
+            392 LOAD_FAST                5 (prt)
+            394 LOAD_ATTR               10 (sectors)
+            414 LOAD_CONST               9 (512)
+            416 BINARY_OP                5 (*)
+            420 LOAD_CONST              10 (1048576)
+            422 BINARY_OP               11 (/)
+            426 LOAD_CONST              11 ('.1f')
+            428 FORMAT_VALUE             4 (with format)
+            430 LOAD_CONST              22 (' MB')
+
+437         432 BUILD_STRING            11
+            434 CALL                     1
+            442 POP_TOP
+            444 JUMP_BACKWARD          102 (to 242)
+
+436     >>  446 END_FOR
+
+439         448 LOAD_FAST                2 (a)
+            450 LOAD_ATTR               24 (bpb)
+            470 POP_JUMP_IF_FALSE      110 (to 692)
+
+440         472 LOAD_FAST                4 (out)
+            474 LOAD_ATTR               15 (NULL|self + append)
+            494 LOAD_CONST              23 ('File system: ')
+            496 LOAD_FAST                2 (a)
+            498 LOAD_ATTR               24 (bpb)
+            518 LOAD_ATTR               26 (fs)
+            538 FORMAT_VALUE             0
+            540 LOAD_CONST              24 (' at LBA ')
+            542 LOAD_FAST                2 (a)
+            544 LOAD_ATTR               24 (bpb)
+            564 LOAD_ATTR               22 (lba)
+            584 FORMAT_VALUE             0
+            586 LOAD_CONST              21 (', ')
+            588 LOAD_FAST                2 (a)
+            590 LOAD_ATTR               24 (bpb)
+            610 LOAD_ATTR               28 (heads)
+            630 FORMAT_VALUE             0
+            632 LOAD_CONST              25 (' heads x ')
+            634 LOAD_FAST                2 (a)
+            636 LOAD_ATTR               24 (bpb)
+            656 LOAD_ATTR               30 (spt)
+            676 FORMAT_VALUE             0
+            678 LOAD_CONST              26 (' sectors/track')
+            680 BUILD_STRING             9
+            682 CALL                     1
+            690 POP_TOP
+
+441     >>  692 LOAD_FAST                4 (out)
+            694 LOAD_FAST                2 (a)
+            696 LOAD_ATTR               32 (notes)
+            716 GET_ITER
+            718 LOAD_FAST_AND_CLEAR      6 (n)
+            720 SWAP                     2
+            722 BUILD_LIST               0
+            724 SWAP                     2
+        >>  726 FOR_ITER                 7 (to 744)
+            730 STORE_FAST               6 (n)
+            732 LOAD_CONST              27 ('Note       : ')
+            734 LOAD_FAST                6 (n)
+            736 FORMAT_VALUE             0
+            738 BUILD_STRING             2
+            740 LIST_APPEND              2
+            742 JUMP_BACKWARD            9 (to 726)
+        >>  744 END_FOR
+            746 SWAP                     2
+            748 STORE_FAST               6 (n)
+            750 BINARY_OP               13 (+=)
+            754 STORE_FAST               4 (out)
+
+442         756 LOAD_FAST                4 (out)
+            758 LOAD_ATTR               15 (NULL|self + append)
+            778 LOAD_CONST              28 ('Geometry   : ')
+            780 LOAD_FAST                3 (p)
+            782 LOAD_ATTR               34 (reason)
+            802 FORMAT_VALUE             0
+            804 BUILD_STRING             2
+            806 CALL                     1
+            814 POP_TOP
+
+443         816 LOAD_FAST                4 (out)
+            818 LOAD_ATTR               15 (NULL|self + append)
+            838 LOAD_CONST              29 ('  drive    : ')
+            840 LOAD_FAST                3 (p)
+            842 LOAD_ATTR               36 (cyl)
+            862 FORMAT_VALUE             0
+            864 LOAD_CONST              30 (' cyl x ')
+            866 LOAD_FAST                3 (p)
+            868 LOAD_ATTR               28 (heads)
+            888 FORMAT_VALUE             0
+            890 LOAD_CONST              25 (' heads x ')
+            892 LOAD_FAST                3 (p)
+            894 LOAD_ATTR               30 (spt)
+            914 FORMAT_VALUE             0
+            916 LOAD_CONST              31 (' sectors, ')
+
+444         918 LOAD_FAST                3 (p)
+            920 LOAD_ATTR               38 (translation)
+            940 LOAD_GLOBAL             40 (TRANSLATION_LBA)
+            950 COMPARE_OP              40 (==)
+            954 POP_JUMP_IF_FALSE        2 (to 960)
+            956 LOAD_CONST              32 ('LBA')
+            958 JUMP_FORWARD             1 (to 962)
+        >>  960 LOAD_CONST              33 ('no')
+        >>  962 FORMAT_VALUE             0
+            964 LOAD_CONST              34 (' translation')
+
+443         966 BUILD_STRING             9
+            968 CALL                     1
+            976 POP_TOP
+
+445         978 LOAD_FAST                4 (out)
+            980 LOAD_ATTR               15 (NULL|self + append)
+           1000 LOAD_CONST              35 ('  DOS sees : ')
+           1002 LOAD_FAST                3 (p)
+           1004 LOAD_ATTR               42 (logical)
+           1024 LOAD_CONST              36 (0)
+           1026 BINARY_SUBSCR
+           1030 FORMAT_VALUE             0
+           1032 LOAD_CONST              30 (' cyl x ')
+           1034 LOAD_FAST                3 (p)
+           1036 LOAD_ATTR               42 (logical)
+           1056 LOAD_CONST              14 (1)
+           1058 BINARY_SUBSCR
+           1062 FORMAT_VALUE             0
+           1064 LOAD_CONST              25 (' heads x ')
+           1066 LOAD_FAST                3 (p)
+           1068 LOAD_ATTR               42 (logical)
+           1088 LOAD_CONST              37 (2)
+           1090 BINARY_SUBSCR
+           1094 FORMAT_VALUE             0
+           1096 LOAD_CONST              38 (' sectors')
+           1098 BUILD_STRING             7
+           1100 CALL                     1
+           1108 POP_TOP
+
+446        1110 LOAD_FAST                4 (out)
+           1112 LOAD_ATTR               15 (NULL|self + append)
+           1132 LOAD_CONST              39 ('RAM        : ')
+           1134 LOAD_FAST                0 (self)
+           1136 LOAD_ATTR               44 (ram_mb)
+           1156 FORMAT_VALUE             0
+           1158 LOAD_CONST              22 (' MB')
+           1160 BUILD_STRING             3
+           1162 CALL                     1
+           1170 POP_TOP
+
+447        1172 LOAD_FAST                4 (out)
+           1174 LOAD_FAST                3 (p)
+           1176 LOAD_ATTR               46 (warnings)
+           1196 GET_ITER
+           1198 LOAD_FAST_AND_CLEAR      7 (w)
+           1200 SWAP                     2
+           1202 BUILD_LIST               0
+           1204 SWAP                     2
+        >> 1206 FOR_ITER                 7 (to 1224)
+           1210 STORE_FAST               7 (w)
+           1212 LOAD_CONST              40 ('WARNING    : ')
+           1214 LOAD_FAST                7 (w)
+           1216 FORMAT_VALUE             0
+           1218 BUILD_STRING             2
+           1220 LIST_APPEND              2
+           1222 JUMP_BACKWARD            9 (to 1206)
+        >> 1224 END_FOR
+           1226 SWAP                     2
+           1228 STORE_FAST               7 (w)
+           1230 BINARY_OP               13 (+=)
+           1234 STORE_FAST               4 (out)
+
+448        1236 LOAD_FAST                4 (out)
+           1238 RETURN_VALUE
+        >> 1240 SWAP                     2
+           1242 POP_TOP
+
+441        1244 SWAP                     2
+           1246 STORE_FAST               6 (n)
+           1248 RERAISE                  0
+        >> 1250 SWAP                     2
+           1252 POP_TOP
+
+447        1254 SWAP                     2
+           1256 STORE_FAST               7 (w)
+           1258 RERAISE                  0
+ExceptionTable:
+  722 to 744 -> 1240 [3]
+  1202 to 1224 -> 1250 [3]
+
+Disassembly of <code object prepare at 0xdcfbdf0, file "ao486prep\core.py", line 451>:
+451           0 RESUME                   0
+
+455           2 LOAD_GLOBAL              1 (NULL + open_source)
+             12 LOAD_FAST                0 (input_path)
+             14 CALL                     1
+             22 STORE_FAST               9 (src)
+
+456          24 LOAD_GLOBAL              3 (NULL + open)
+             34 LOAD_FAST                0 (input_path)
+             36 LOAD_CONST               1 ('rb')
+             38 CALL                     2
+             46 BEFORE_WITH
+             48 STORE_FAST              10 (f)
+
+457          50 LOAD_GLOBAL              5 (NULL + analyse)
+             60 LOAD_FAST               10 (f)
+             62 LOAD_FAST                9 (src)
+             64 CALL                     2
+             72 STORE_FAST              11 (an)
+
+456          74 LOAD_CONST               0 (None)
+             76 LOAD_CONST               0 (None)
+             78 LOAD_CONST               0 (None)
+             80 CALL                     2
+             88 POP_TOP
+
+458     >>   90 LOAD_GLOBAL              7 (NULL + plan_geometry)
+            100 LOAD_FAST_CHECK         11 (an)
+            102 LOAD_FAST                6 (geometry)
+            104 CALL                     2
+            112 STORE_FAST              12 (plan)
+
+459         114 LOAD_GLOBAL              9 (NULL + Report)
+            124 LOAD_FAST                9 (src)
+            126 LOAD_FAST               11 (an)
+            128 LOAD_FAST               12 (plan)
+            130 LOAD_FAST                2 (ram_mb)
+            132 CALL                     4
+            140 STORE_FAST              13 (report)
+
+460         142 LOAD_GLOBAL             11 (NULL + serialize_config)
+            152 LOAD_GLOBAL             13 (NULL + build_config)
+            162 LOAD_FAST               12 (plan)
+            164 LOAD_FAST                2 (ram_mb)
+            166 CALL                     2
+            174 CALL                     1
+            182 STORE_FAST              14 (cfg)
+
+461         184 LOAD_FAST                7 (dry_run)
+            186 POP_JUMP_IF_FALSE        2 (to 192)
+
+462         188 LOAD_FAST               13 (report)
+            190 RETURN_VALUE
+
+463     >>  192 LOAD_FAST                9 (src)
+            194 LOAD_ATTR               14 (kind)
+            214 LOAD_CONST               2 ('ao486')
+            216 COMPARE_OP              40 (==)
+            220 POP_JUMP_IF_FALSE        6 (to 234)
+            222 LOAD_FAST                5 (template)
+            224 POP_JUMP_IF_TRUE         4 (to 234)
+            226 LOAD_FAST                3 (bios)
+            228 POP_JUMP_IF_TRUE         2 (to 234)
+
+464         230 LOAD_FAST                0 (input_path)
+            232 STORE_FAST               5 (template)
+
+465     >>  234 LOAD_GLOBAL             17 (NULL + load_bios)
+            244 LOAD_FAST                3 (bios)
+            246 LOAD_FAST                4 (vgabios)
+            248 LOAD_FAST                5 (template)
+            250 CALL                     3
+            258 STORE_FAST              15 (bios_area)
+
+466         260 LOAD_FAST                1 (output_path)
+            262 POP_JUMP_IF_TRUE        11 (to 286)
+
+467         264 LOAD_GLOBAL             19 (NULL + PrepError)
+            274 LOAD_CONST               3 ('no output file given')
+            276 CALL                     1
+            284 RAISE_VARARGS            1
+
+468     >>  286 LOAD_GLOBAL             20 (os)
+            296 LOAD_ATTR               22 (path)
+            316 LOAD_ATTR               25 (NULL|self + abspath)
+            336 LOAD_FAST                1 (output_path)
+            338 CALL                     1
+            346 LOAD_GLOBAL             20 (os)
+            356 LOAD_ATTR               22 (path)
+            376 LOAD_ATTR               25 (NULL|self + abspath)
+            396 LOAD_FAST                0 (input_path)
+            398 CALL                     1
+            406 COMPARE_OP              40 (==)
+            410 POP_JUMP_IF_FALSE       11 (to 434)
+
+469         412 LOAD_GLOBAL             19 (NULL + PrepError)
+            422 LOAD_CONST               4 ('the output must be a new file (the input is not modified)')
+            424 CALL                     1
+            432 RAISE_VARARGS            1
+
+470     >>  434 LOAD_FAST                1 (output_path)
+            436 LOAD_CONST               5 ('.part')
+            438 BINARY_OP                0 (+)
+            442 STORE_FAST              16 (tmp)
+
+471         444 LOAD_FAST                9 (src)
+            446 LOAD_ATTR               26 (sectors)
+            466 LOAD_GLOBAL             28 (SECTOR)
+            476 BINARY_OP                5 (*)
+            480 STORE_FAST              17 (total)
+
+472         482 LOAD_CONST               6 (4194304)
+            484 STORE_FAST              18 (chunk)
+
+473         486 LOAD_GLOBAL              3 (NULL + open)
+            496 LOAD_FAST                0 (input_path)
+            498 LOAD_CONST               1 ('rb')
+            500 CALL                     2
+            508 BEFORE_WITH
+            510 STORE_FAST              19 (fin)
+            512 LOAD_GLOBAL              3 (NULL + open)
+            522 LOAD_FAST               16 (tmp)
+            524 LOAD_CONST               7 ('wb')
+            526 CALL                     2
+            534 BEFORE_WITH
+            536 STORE_FAST              20 (fout)
+
+474         538 LOAD_FAST               20 (fout)
+            540 LOAD_ATTR               31 (NULL|self + write)
+            560 LOAD_FAST               15 (bios_area)
+            562 CALL                     1
+            570 POP_TOP
+
+475         572 LOAD_FAST               20 (fout)
+            574 LOAD_ATTR               31 (NULL|self + write)
+            594 LOAD_FAST               14 (cfg)
+            596 CALL                     1
+            604 POP_TOP
+
+476         606 LOAD_FAST               20 (fout)
+            608 LOAD_ATTR               31 (NULL|self + write)
+            628 LOAD_CONST               8 (b'\x00')
+            630 LOAD_GLOBAL             32 (HDD_FIRST)
+            640 LOAD_GLOBAL             34 (CFG_FIRST)
+            650 BINARY_OP               10 (-)
+            654 LOAD_GLOBAL             36 (CFG_SECTORS)
+            664 BINARY_OP               10 (-)
+            668 LOAD_GLOBAL             28 (SECTOR)
+            678 BINARY_OP                5 (*)
+            682 BINARY_OP                5 (*)
+            686 CALL                     1
+            694 POP_TOP
+
+477         696 LOAD_FAST               19 (fin)
+            698 LOAD_ATTR               39 (NULL|self + seek)
+            718 LOAD_FAST                9 (src)
+            720 LOAD_ATTR               40 (offset)
+            740 CALL                     1
+            748 POP_TOP
+
+478         750 LOAD_CONST               9 (0)
+            752 STORE_FAST              21 (done)
+
+479         754 LOAD_FAST               21 (done)
+            756 LOAD_FAST               17 (total)
+            758 COMPARE_OP               2 (<)
+            762 POP_JUMP_IF_FALSE       91 (to 946)
+
+480     >>  764 LOAD_FAST               19 (fin)
+            766 LOAD_ATTR               43 (NULL|self + read)
+            786 LOAD_GLOBAL             45 (NULL + min)
+            796 LOAD_FAST               18 (chunk)
+            798 LOAD_FAST               17 (total)
+            800 LOAD_FAST               21 (done)
+            802 BINARY_OP               10 (-)
+            806 CALL                     2
+            814 CALL                     1
+            822 STORE_FAST              22 (buf)
+
+481         824 LOAD_FAST               22 (buf)
+            826 POP_JUMP_IF_TRUE        11 (to 850)
+
+482         828 LOAD_GLOBAL             19 (NULL + PrepError)
+            838 LOAD_CONST              10 ('input ended early')
+            840 CALL                     1
+            848 RAISE_VARARGS            1
+
+483     >>  850 LOAD_FAST               20 (fout)
+            852 LOAD_ATTR               31 (NULL|self + write)
+            872 LOAD_FAST               22 (buf)
+            874 CALL                     1
+            882 POP_TOP
+
+484         884 LOAD_FAST               21 (done)
+            886 LOAD_GLOBAL             47 (NULL + len)
+            896 LOAD_FAST               22 (buf)
+            898 CALL                     1
+            906 BINARY_OP               13 (+=)
+            910 STORE_FAST              21 (done)
+
+485         912 LOAD_FAST                8 (progress)
+            914 POP_JUMP_IF_FALSE        9 (to 934)
+
+486         916 PUSH_NULL
+            918 LOAD_FAST                8 (progress)
+            920 LOAD_FAST               21 (done)
+            922 LOAD_FAST               17 (total)
+            924 CALL                     2
+            932 POP_TOP
+
+479     >>  934 LOAD_FAST               21 (done)
+            936 LOAD_FAST               17 (total)
+            938 COMPARE_OP               2 (<)
+            942 POP_JUMP_IF_FALSE        1 (to 946)
+            944 JUMP_BACKWARD           91 (to 764)
+
+473     >>  946 LOAD_CONST               0 (None)
+            948 LOAD_CONST               0 (None)
+            950 LOAD_CONST               0 (None)
+            952 CALL                     2
+            960 POP_TOP
+        >>  962 LOAD_CONST               0 (None)
+            964 LOAD_CONST               0 (None)
+            966 LOAD_CONST               0 (None)
+            968 CALL                     2
+            976 POP_TOP
+
+487     >>  978 LOAD_GLOBAL             21 (NULL + os)
+            988 LOAD_ATTR               48 (replace)
+           1008 LOAD_FAST               16 (tmp)
+           1010 LOAD_FAST                1 (output_path)
+           1012 CALL                     2
+           1020 POP_TOP
+
+488        1022 LOAD_FAST               13 (report)
+           1024 RETURN_VALUE
+
+456     >> 1026 PUSH_EXC_INFO
+           1028 WITH_EXCEPT_START
+           1030 POP_JUMP_IF_TRUE         1 (to 1034)
+           1032 RERAISE                  2
+        >> 1034 POP_TOP
+           1036 POP_EXCEPT
+           1038 POP_TOP
+           1040 POP_TOP
+           1042 EXTENDED_ARG             1
+           1044 JUMP_BACKWARD          478 (to 90)
+        >> 1046 COPY                     3
+           1048 POP_EXCEPT
+           1050 RERAISE                  1
+
+473     >> 1052 PUSH_EXC_INFO
+           1054 WITH_EXCEPT_START
+           1056 POP_JUMP_IF_TRUE         1 (to 1060)
+           1058 RERAISE                  2
+        >> 1060 POP_TOP
+           1062 POP_EXCEPT
+           1064 POP_TOP
+           1066 POP_TOP
+           1068 JUMP_BACKWARD           54 (to 962)
+        >> 1070 COPY                     3
+           1072 POP_EXCEPT
+           1074 RERAISE                  1
+        >> 1076 PUSH_EXC_INFO
+           1078 WITH_EXCEPT_START
+           1080 POP_JUMP_IF_TRUE         1 (to 1084)
+           1082 RERAISE                  2
+        >> 1084 POP_TOP
+           1086 POP_EXCEPT
+           1088 POP_TOP
+           1090 POP_TOP
+           1092 JUMP_BACKWARD           58 (to 978)
+        >> 1094 COPY                     3
+           1096 POP_EXCEPT
+           1098 RERAISE                  1
+ExceptionTable:
+  48 to 72 -> 1026 [1] lasti
+  510 to 534 -> 1076 [1] lasti
+  536 to 942 -> 1052 [2] lasti
+  946 to 960 -> 1076 [1] lasti
+  1026 to 1034 -> 1046 [3] lasti
+  1052 to 1060 -> 1070 [4] lasti
+  1062 to 1074 -> 1076 [1] lasti
+  1076 to 1084 -> 1094 [3] lasti

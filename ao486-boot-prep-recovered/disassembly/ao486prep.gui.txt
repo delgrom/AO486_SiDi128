@@ -1,0 +1,1639 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Small Tk window, used when the program is started without arguments (double-click).')
+              4 STORE_NAME               0 (__doc__)
+
+  2           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  4          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (os)
+             24 STORE_NAME               3 (os)
+
+  5          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (queue)
+             32 STORE_NAME               4 (queue)
+
+  6          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (threading)
+             40 STORE_NAME               5 (threading)
+
+  7          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (traceback)
+             48 STORE_NAME               6 (traceback)
+
+  9          50 LOAD_CONST               4 (1)
+             52 LOAD_CONST               5 (('MAX_RAM_MB', 'MIN_RAM_MB', 'PrepError', 'find_bios_near', 'prepare'))
+             54 IMPORT_NAME              7 (core)
+             56 IMPORT_FROM              8 (MAX_RAM_MB)
+             58 STORE_NAME               8 (MAX_RAM_MB)
+             60 IMPORT_FROM              9 (MIN_RAM_MB)
+             62 STORE_NAME               9 (MIN_RAM_MB)
+             64 IMPORT_FROM             10 (PrepError)
+             66 STORE_NAME              10 (PrepError)
+             68 IMPORT_FROM             11 (find_bios_near)
+             70 STORE_NAME              11 (find_bios_near)
+             72 IMPORT_FROM             12 (prepare)
+             74 STORE_NAME              12 (prepare)
+             76 POP_TOP
+
+ 12          78 LOAD_CONST               7 (('return', 'int'))
+             80 LOAD_CONST               6 (<code object run at 0xdd0ae50, file "ao486prep\gui.py", line 12>)
+             82 MAKE_FUNCTION            4 (annotations)
+             84 STORE_NAME              13 (run)
+             86 RETURN_CONST             3 (None)
+
+Disassembly of <code object run at 0xdd0ae50, file "ao486prep\gui.py", line 12>:
+              0 MAKE_CELL               13 (analyse)
+              2 MAKE_CELL               14 (bar)
+              4 MAKE_CELL               15 (btn)
+              6 MAKE_CELL               16 (filedialog)
+              8 MAKE_CELL               17 (images)
+             10 MAKE_CELL               18 (log)
+             12 MAKE_CELL               19 (messagebox)
+             14 MAKE_CELL               20 (opts)
+             16 MAKE_CELL               21 (pending)
+             18 MAKE_CELL               22 (pick)
+             20 MAKE_CELL               23 (poll)
+             22 MAKE_CELL               24 (q)
+             24 MAKE_CELL               25 (root)
+             26 MAKE_CELL               26 (say)
+             28 MAKE_CELL               27 (tk)
+             30 MAKE_CELL               28 (v_b0)
+             32 MAKE_CELL               29 (v_b1)
+             34 MAKE_CELL               30 (v_bios_mode)
+             36 MAKE_CELL               31 (v_geo)
+             38 MAKE_CELL               32 (v_in)
+             40 MAKE_CELL               33 (v_out)
+             42 MAKE_CELL               34 (v_ram)
+             44 MAKE_CELL               35 (v_tpl)
+             46 MAKE_CELL               36 (worker)
+
+ 12          48 RESUME                   0
+
+ 13          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               0 (None)
+             54 IMPORT_NAME              0 (tkinter)
+             56 STORE_DEREF             27 (tk)
+
+ 14          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               2 (('filedialog', 'messagebox', 'ttk'))
+             62 IMPORT_NAME              0 (tkinter)
+             64 IMPORT_FROM              1 (filedialog)
+             66 STORE_DEREF             16 (filedialog)
+             68 IMPORT_FROM              2 (messagebox)
+             70 STORE_DEREF             19 (messagebox)
+             72 IMPORT_FROM              3 (ttk)
+             74 STORE_FAST               0 (ttk)
+             76 POP_TOP
+
+ 16          78 LOAD_CONST               3 (1)
+             80 LOAD_CONST               4 (('_exe_dir',))
+             82 IMPORT_NAME              4 (cli)
+             84 IMPORT_FROM              5 (_exe_dir)
+             86 STORE_FAST               1 (_exe_dir)
+             88 POP_TOP
+
+ 18          90 LOAD_DEREF              27 (tk)
+             92 LOAD_ATTR               13 (NULL|self + Tk)
+            112 CALL                     0
+            120 STORE_DEREF             25 (root)
+
+ 19         122 LOAD_DEREF              25 (root)
+            124 LOAD_ATTR               15 (NULL|self + title)
+            144 LOAD_CONST               5 ('ao486prep - AO486.VHD maker for SiDi128')
+            146 CALL                     1
+            154 POP_TOP
+
+ 20         156 LOAD_DEREF              25 (root)
+            158 LOAD_ATTR               17 (NULL|self + minsize)
+            178 LOAD_CONST               6 (640)
+            180 LOAD_CONST               7 (460)
+            182 CALL                     2
+            190 POP_TOP
+
+ 21         192 LOAD_CONST               8 (6)
+            194 LOAD_CONST               9 (4)
+            196 LOAD_CONST              10 (('padx', 'pady'))
+            198 BUILD_CONST_KEY_MAP      2
+            200 STORE_FAST               2 (pad)
+
+ 23         202 LOAD_DEREF              27 (tk)
+            204 LOAD_ATTR               19 (NULL|self + StringVar)
+            224 CALL                     0
+            232 LOAD_DEREF              27 (tk)
+            234 LOAD_ATTR               19 (NULL|self + StringVar)
+            254 CALL                     0
+            262 SWAP                     2
+            264 STORE_DEREF             32 (v_in)
+            266 STORE_DEREF             33 (v_out)
+
+ 24         268 LOAD_DEREF              27 (tk)
+            270 LOAD_ATTR               19 (NULL|self + StringVar)
+            290 LOAD_CONST              11 ('files')
+            292 KW_NAMES                12 (('value',))
+            294 CALL                     1
+            302 STORE_DEREF             30 (v_bios_mode)
+
+ 25         304 LOAD_DEREF              27 (tk)
+            306 LOAD_ATTR               19 (NULL|self + StringVar)
+            326 CALL                     0
+            334 LOAD_DEREF              27 (tk)
+            336 LOAD_ATTR               19 (NULL|self + StringVar)
+            356 CALL                     0
+            364 LOAD_DEREF              27 (tk)
+            366 LOAD_ATTR               19 (NULL|self + StringVar)
+            386 CALL                     0
+            394 SWAP                     3
+            396 STORE_DEREF             28 (v_b0)
+            398 STORE_DEREF             29 (v_b1)
+            400 STORE_DEREF             35 (v_tpl)
+
+ 26         402 LOAD_DEREF              27 (tk)
+            404 LOAD_ATTR               21 (NULL|self + IntVar)
+            424 LOAD_GLOBAL             22 (MAX_RAM_MB)
+            434 KW_NAMES                12 (('value',))
+            436 CALL                     1
+            444 STORE_DEREF             34 (v_ram)
+
+ 27         446 LOAD_DEREF              27 (tk)
+            448 LOAD_ATTR               19 (NULL|self + StringVar)
+            468 LOAD_CONST              13 ('auto')
+            470 KW_NAMES                12 (('value',))
+            472 CALL                     1
+            480 STORE_DEREF             31 (v_geo)
+
+ 29         482 LOAD_GLOBAL             25 (NULL + find_bios_near)
+            492 PUSH_NULL
+            494 LOAD_FAST                1 (_exe_dir)
+            496 CALL                     0
+            504 LOAD_GLOBAL             27 (NULL + os)
+            514 LOAD_ATTR               28 (getcwd)
+            534 CALL                     0
+            542 CALL                     2
+            550 UNPACK_SEQUENCE          2
+            554 STORE_FAST               3 (b0)
+            556 STORE_FAST               4 (b1)
+
+ 30         558 LOAD_FAST                3 (b0)
+            560 POP_JUMP_IF_FALSE       34 (to 630)
+
+ 31         562 LOAD_DEREF              28 (v_b0)
+            564 LOAD_ATTR               31 (NULL|self + set)
+            584 LOAD_FAST                3 (b0)
+            586 CALL                     1
+            594 POP_TOP
+
+ 32         596 LOAD_DEREF              29 (v_b1)
+            598 LOAD_ATTR               31 (NULL|self + set)
+            618 LOAD_FAST                4 (b1)
+            620 CALL                     1
+            628 POP_TOP
+
+ 34     >>  630 LOAD_CONST              14 (('Disk images', '*.vhd *.img *.ima *.hdd *.bin'))
+            632 LOAD_CONST              15 (('All files', '*.*'))
+            634 BUILD_LIST               2
+            636 STORE_DEREF             17 (images)
+
+ 36         638 LOAD_CLOSURE            16 (filedialog)
+            640 LOAD_CLOSURE            17 (images)
+            642 LOAD_CLOSURE            28 (v_b0)
+            644 LOAD_CLOSURE            29 (v_b1)
+            646 LOAD_CLOSURE            32 (v_in)
+            648 LOAD_CLOSURE            33 (v_out)
+            650 BUILD_TUPLE              6
+            652 LOAD_CONST              16 (<code object pick_in at 0xdb91b90, file "ao486prep\gui.py", line 36>)
+            654 MAKE_FUNCTION            8 (closure)
+            656 STORE_FAST               5 (pick_in)
+
+ 48         658 LOAD_CLOSURE            16 (filedialog)
+            660 LOAD_CLOSURE            33 (v_out)
+            662 BUILD_TUPLE              2
+            664 LOAD_CONST              17 (<code object pick_out at 0x74cdc4ccced0, file "ao486prep\gui.py", line 48>)
+            666 MAKE_FUNCTION            8 (closure)
+            668 STORE_FAST               6 (pick_out)
+
+ 54         670 LOAD_CLOSURE            16 (filedialog)
+            672 BUILD_TUPLE              1
+            674 LOAD_CONST              18 (<code object pick at 0x74cdc4cccff0, file "ao486prep\gui.py", line 54>)
+            676 MAKE_FUNCTION            8 (closure)
+            678 STORE_DEREF             22 (pick)
+
+ 59         680 LOAD_FAST                0 (ttk)
+            682 LOAD_ATTR               33 (NULL|self + Frame)
+            702 LOAD_DEREF              25 (root)
+            704 CALL                     1
+            712 STORE_FAST               7 (frm)
+
+ 60         714 LOAD_FAST                7 (frm)
+            716 LOAD_ATTR               35 (NULL|self + pack)
+            736 LOAD_CONST              19 ('both')
+            738 LOAD_CONST              20 (True)
+            740 KW_NAMES                21 (('fill', 'expand'))
+            742 CALL                     2
+            750 POP_TOP
+
+ 61         752 LOAD_FAST                7 (frm)
+            754 LOAD_ATTR               37 (NULL|self + columnconfigure)
+            774 LOAD_CONST               3 (1)
+            776 LOAD_CONST               3 (1)
+            778 KW_NAMES                22 (('weight',))
+            780 CALL                     2
+            788 POP_TOP
+
+ 62         790 LOAD_CONST               1 (0)
+            792 STORE_FAST               8 (r)
+
+ 63         794 PUSH_NULL
+            796 LOAD_FAST                0 (ttk)
+            798 LOAD_ATTR               39 (NULL|self + Label)
+            818 LOAD_FAST                7 (frm)
+            820 LOAD_CONST              23 ('Bootable disk image')
+            822 KW_NAMES                24 (('text',))
+            824 CALL                     2
+            832 LOAD_ATTR               40 (grid)
+            852 LOAD_CONST              71 (())
+            854 LOAD_FAST                8 (r)
+            856 LOAD_CONST               1 (0)
+            858 LOAD_CONST              25 ('w')
+            860 LOAD_CONST              26 (('row', 'column', 'sticky'))
+            862 BUILD_CONST_KEY_MAP      3
+            864 LOAD_FAST                2 (pad)
+            866 DICT_MERGE               1
+            868 CALL_FUNCTION_EX         1
+            870 POP_TOP
+
+ 64         872 PUSH_NULL
+            874 LOAD_FAST                0 (ttk)
+            876 LOAD_ATTR               43 (NULL|self + Entry)
+            896 LOAD_FAST                7 (frm)
+            898 LOAD_DEREF              32 (v_in)
+            900 KW_NAMES                27 (('textvariable',))
+            902 CALL                     2
+            910 LOAD_ATTR               40 (grid)
+            930 LOAD_CONST              71 (())
+            932 LOAD_FAST                8 (r)
+            934 LOAD_CONST               3 (1)
+            936 LOAD_CONST              28 ('ew')
+            938 LOAD_CONST              26 (('row', 'column', 'sticky'))
+            940 BUILD_CONST_KEY_MAP      3
+            942 LOAD_FAST                2 (pad)
+            944 DICT_MERGE               1
+            946 CALL_FUNCTION_EX         1
+            948 POP_TOP
+
+ 65         950 PUSH_NULL
+            952 LOAD_FAST                0 (ttk)
+            954 LOAD_ATTR               45 (NULL|self + Button)
+            974 LOAD_FAST                7 (frm)
+            976 LOAD_CONST              29 ('Browse...')
+            978 LOAD_FAST                5 (pick_in)
+            980 KW_NAMES                30 (('text', 'command'))
+            982 CALL                     3
+            990 LOAD_ATTR               40 (grid)
+           1010 LOAD_CONST              71 (())
+           1012 LOAD_FAST                8 (r)
+           1014 LOAD_CONST              31 (2)
+           1016 LOAD_CONST              32 (('row', 'column'))
+           1018 BUILD_CONST_KEY_MAP      2
+           1020 LOAD_FAST                2 (pad)
+           1022 DICT_MERGE               1
+           1024 CALL_FUNCTION_EX         1
+           1026 POP_TOP
+
+ 66        1028 LOAD_FAST                8 (r)
+           1030 LOAD_CONST               3 (1)
+           1032 BINARY_OP               13 (+=)
+           1036 STORE_FAST               8 (r)
+
+ 67        1038 PUSH_NULL
+           1040 LOAD_FAST                0 (ttk)
+           1042 LOAD_ATTR               39 (NULL|self + Label)
+           1062 LOAD_FAST                7 (frm)
+           1064 LOAD_CONST              33 ('Output (AO486.VHD)')
+           1066 KW_NAMES                24 (('text',))
+           1068 CALL                     2
+           1076 LOAD_ATTR               40 (grid)
+           1096 LOAD_CONST              71 (())
+           1098 LOAD_FAST                8 (r)
+           1100 LOAD_CONST               1 (0)
+           1102 LOAD_CONST              25 ('w')
+           1104 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1106 BUILD_CONST_KEY_MAP      3
+           1108 LOAD_FAST                2 (pad)
+           1110 DICT_MERGE               1
+           1112 CALL_FUNCTION_EX         1
+           1114 POP_TOP
+
+ 68        1116 PUSH_NULL
+           1118 LOAD_FAST                0 (ttk)
+           1120 LOAD_ATTR               43 (NULL|self + Entry)
+           1140 LOAD_FAST                7 (frm)
+           1142 LOAD_DEREF              33 (v_out)
+           1144 KW_NAMES                27 (('textvariable',))
+           1146 CALL                     2
+           1154 LOAD_ATTR               40 (grid)
+           1174 LOAD_CONST              71 (())
+           1176 LOAD_FAST                8 (r)
+           1178 LOAD_CONST               3 (1)
+           1180 LOAD_CONST              28 ('ew')
+           1182 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1184 BUILD_CONST_KEY_MAP      3
+           1186 LOAD_FAST                2 (pad)
+           1188 DICT_MERGE               1
+           1190 CALL_FUNCTION_EX         1
+           1192 POP_TOP
+
+ 69        1194 PUSH_NULL
+           1196 LOAD_FAST                0 (ttk)
+           1198 LOAD_ATTR               45 (NULL|self + Button)
+           1218 LOAD_FAST                7 (frm)
+           1220 LOAD_CONST              29 ('Browse...')
+           1222 LOAD_FAST                6 (pick_out)
+           1224 KW_NAMES                30 (('text', 'command'))
+           1226 CALL                     3
+           1234 LOAD_ATTR               40 (grid)
+           1254 LOAD_CONST              71 (())
+           1256 LOAD_FAST                8 (r)
+           1258 LOAD_CONST              31 (2)
+           1260 LOAD_CONST              32 (('row', 'column'))
+           1262 BUILD_CONST_KEY_MAP      2
+           1264 LOAD_FAST                2 (pad)
+           1266 DICT_MERGE               1
+           1268 CALL_FUNCTION_EX         1
+           1270 POP_TOP
+
+ 70        1272 LOAD_FAST                8 (r)
+           1274 LOAD_CONST               3 (1)
+           1276 BINARY_OP               13 (+=)
+           1280 STORE_FAST               8 (r)
+
+ 71        1282 PUSH_NULL
+           1284 LOAD_FAST                0 (ttk)
+           1286 LOAD_ATTR               47 (NULL|self + Radiobutton)
+           1306 LOAD_FAST                7 (frm)
+           1308 LOAD_CONST              34 ('BIOS files: boot0.rom')
+           1310 LOAD_DEREF              30 (v_bios_mode)
+           1312 LOAD_CONST              11 ('files')
+           1314 KW_NAMES                35 (('text', 'variable', 'value'))
+           1316 CALL                     4
+           1324 LOAD_ATTR               40 (grid)
+           1344 LOAD_CONST              71 (())
+
+ 72        1346 LOAD_FAST                8 (r)
+           1348 LOAD_CONST               1 (0)
+           1350 LOAD_CONST              25 ('w')
+
+ 71        1352 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1354 BUILD_CONST_KEY_MAP      3
+
+ 72        1356 LOAD_FAST                2 (pad)
+
+ 71        1358 DICT_MERGE               1
+           1360 CALL_FUNCTION_EX         1
+           1362 POP_TOP
+
+ 73        1364 PUSH_NULL
+           1366 LOAD_FAST                0 (ttk)
+           1368 LOAD_ATTR               43 (NULL|self + Entry)
+           1388 LOAD_FAST                7 (frm)
+           1390 LOAD_DEREF              28 (v_b0)
+           1392 KW_NAMES                27 (('textvariable',))
+           1394 CALL                     2
+           1402 LOAD_ATTR               40 (grid)
+           1422 LOAD_CONST              71 (())
+           1424 LOAD_FAST                8 (r)
+           1426 LOAD_CONST               3 (1)
+           1428 LOAD_CONST              28 ('ew')
+           1430 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1432 BUILD_CONST_KEY_MAP      3
+           1434 LOAD_FAST                2 (pad)
+           1436 DICT_MERGE               1
+           1438 CALL_FUNCTION_EX         1
+           1440 POP_TOP
+
+ 74        1442 PUSH_NULL
+           1444 LOAD_FAST                0 (ttk)
+           1446 LOAD_ATTR               45 (NULL|self + Button)
+           1466 LOAD_FAST                7 (frm)
+           1468 LOAD_CONST              29 ('Browse...')
+           1470 LOAD_CLOSURE            22 (pick)
+           1472 LOAD_CLOSURE            28 (v_b0)
+           1474 BUILD_TUPLE              2
+           1476 LOAD_CONST              36 (<code object <lambda> at 0x74cdc4cad610, file "ao486prep\gui.py", line 74>)
+           1478 MAKE_FUNCTION            8 (closure)
+           1480 KW_NAMES                30 (('text', 'command'))
+           1482 CALL                     3
+
+ 75        1490 LOAD_ATTR               40 (grid)
+
+ 74        1510 LOAD_CONST              71 (())
+
+ 75        1512 LOAD_FAST                8 (r)
+           1514 LOAD_CONST              31 (2)
+
+ 74        1516 LOAD_CONST              32 (('row', 'column'))
+           1518 BUILD_CONST_KEY_MAP      2
+
+ 75        1520 LOAD_FAST                2 (pad)
+
+ 74        1522 DICT_MERGE               1
+           1524 CALL_FUNCTION_EX         1
+           1526 POP_TOP
+
+ 76        1528 LOAD_FAST                8 (r)
+           1530 LOAD_CONST               3 (1)
+           1532 BINARY_OP               13 (+=)
+           1536 STORE_FAST               8 (r)
+
+ 77        1538 PUSH_NULL
+           1540 LOAD_FAST                0 (ttk)
+           1542 LOAD_ATTR               39 (NULL|self + Label)
+           1562 LOAD_FAST                7 (frm)
+           1564 LOAD_CONST              37 ('                     boot1.rom (VGA)')
+           1566 KW_NAMES                24 (('text',))
+           1568 CALL                     2
+           1576 LOAD_ATTR               40 (grid)
+           1596 LOAD_CONST              71 (())
+           1598 LOAD_FAST                8 (r)
+           1600 LOAD_CONST               1 (0)
+           1602 LOAD_CONST              25 ('w')
+           1604 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1606 BUILD_CONST_KEY_MAP      3
+           1608 LOAD_FAST                2 (pad)
+           1610 DICT_MERGE               1
+           1612 CALL_FUNCTION_EX         1
+           1614 POP_TOP
+
+ 78        1616 PUSH_NULL
+           1618 LOAD_FAST                0 (ttk)
+           1620 LOAD_ATTR               43 (NULL|self + Entry)
+           1640 LOAD_FAST                7 (frm)
+           1642 LOAD_DEREF              29 (v_b1)
+           1644 KW_NAMES                27 (('textvariable',))
+           1646 CALL                     2
+           1654 LOAD_ATTR               40 (grid)
+           1674 LOAD_CONST              71 (())
+           1676 LOAD_FAST                8 (r)
+           1678 LOAD_CONST               3 (1)
+           1680 LOAD_CONST              28 ('ew')
+           1682 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1684 BUILD_CONST_KEY_MAP      3
+           1686 LOAD_FAST                2 (pad)
+           1688 DICT_MERGE               1
+           1690 CALL_FUNCTION_EX         1
+           1692 POP_TOP
+
+ 79        1694 PUSH_NULL
+           1696 LOAD_FAST                0 (ttk)
+           1698 LOAD_ATTR               45 (NULL|self + Button)
+           1718 LOAD_FAST                7 (frm)
+           1720 LOAD_CONST              29 ('Browse...')
+           1722 LOAD_CLOSURE            22 (pick)
+           1724 LOAD_CLOSURE            29 (v_b1)
+           1726 BUILD_TUPLE              2
+           1728 LOAD_CONST              38 (<code object <lambda> at 0x74cdc4cad6f0, file "ao486prep\gui.py", line 79>)
+           1730 MAKE_FUNCTION            8 (closure)
+           1732 KW_NAMES                30 (('text', 'command'))
+           1734 CALL                     3
+
+ 80        1742 LOAD_ATTR               40 (grid)
+
+ 79        1762 LOAD_CONST              71 (())
+
+ 80        1764 LOAD_FAST                8 (r)
+           1766 LOAD_CONST              31 (2)
+
+ 79        1768 LOAD_CONST              32 (('row', 'column'))
+           1770 BUILD_CONST_KEY_MAP      2
+
+ 80        1772 LOAD_FAST                2 (pad)
+
+ 79        1774 DICT_MERGE               1
+           1776 CALL_FUNCTION_EX         1
+           1778 POP_TOP
+
+ 81        1780 LOAD_FAST                8 (r)
+           1782 LOAD_CONST               3 (1)
+           1784 BINARY_OP               13 (+=)
+           1788 STORE_FAST               8 (r)
+
+ 82        1790 PUSH_NULL
+           1792 LOAD_FAST                0 (ttk)
+           1794 LOAD_ATTR               47 (NULL|self + Radiobutton)
+           1814 LOAD_FAST                7 (frm)
+           1816 LOAD_CONST              39 ('BIOS from an AO486.VHD')
+           1818 LOAD_DEREF              30 (v_bios_mode)
+           1820 LOAD_CONST              40 ('template')
+           1822 KW_NAMES                35 (('text', 'variable', 'value'))
+           1824 CALL                     4
+           1832 LOAD_ATTR               40 (grid)
+           1852 LOAD_CONST              71 (())
+
+ 83        1854 LOAD_FAST                8 (r)
+           1856 LOAD_CONST               1 (0)
+           1858 LOAD_CONST              25 ('w')
+
+ 82        1860 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1862 BUILD_CONST_KEY_MAP      3
+
+ 83        1864 LOAD_FAST                2 (pad)
+
+ 82        1866 DICT_MERGE               1
+           1868 CALL_FUNCTION_EX         1
+           1870 POP_TOP
+
+ 84        1872 PUSH_NULL
+           1874 LOAD_FAST                0 (ttk)
+           1876 LOAD_ATTR               43 (NULL|self + Entry)
+           1896 LOAD_FAST                7 (frm)
+           1898 LOAD_DEREF              35 (v_tpl)
+           1900 KW_NAMES                27 (('textvariable',))
+           1902 CALL                     2
+           1910 LOAD_ATTR               40 (grid)
+           1930 LOAD_CONST              71 (())
+           1932 LOAD_FAST                8 (r)
+           1934 LOAD_CONST               3 (1)
+           1936 LOAD_CONST              28 ('ew')
+           1938 LOAD_CONST              26 (('row', 'column', 'sticky'))
+           1940 BUILD_CONST_KEY_MAP      3
+           1942 LOAD_FAST                2 (pad)
+           1944 DICT_MERGE               1
+           1946 CALL_FUNCTION_EX         1
+           1948 POP_TOP
+
+ 85        1950 PUSH_NULL
+           1952 LOAD_FAST                0 (ttk)
+           1954 LOAD_ATTR               45 (NULL|self + Button)
+           1974 LOAD_FAST                7 (frm)
+           1976 LOAD_CONST              29 ('Browse...')
+           1978 LOAD_CLOSURE            17 (images)
+           1980 LOAD_CLOSURE            22 (pick)
+           1982 LOAD_CLOSURE            30 (v_bios_mode)
+           1984 LOAD_CLOSURE            35 (v_tpl)
+           1986 BUILD_TUPLE              4
+           1988 LOAD_CONST              41 (<code object <lambda> at 0x74cdc4cc0e30, file "ao486prep\gui.py", line 85>)
+           1990 MAKE_FUNCTION            8 (closure)
+           1992 KW_NAMES                30 (('text', 'command'))
+           1994 CALL                     3
+
+ 86        2002 LOAD_ATTR               40 (grid)
+
+ 85        2022 LOAD_CONST              71 (())
+
+ 86        2024 LOAD_FAST                8 (r)
+           2026 LOAD_CONST              31 (2)
+
+ 85        2028 LOAD_CONST              32 (('row', 'column'))
+           2030 BUILD_CONST_KEY_MAP      2
+
+ 86        2032 LOAD_FAST                2 (pad)
+
+ 85        2034 DICT_MERGE               1
+           2036 CALL_FUNCTION_EX         1
+           2038 POP_TOP
+
+ 87        2040 LOAD_FAST                8 (r)
+           2042 LOAD_CONST               3 (1)
+           2044 BINARY_OP               13 (+=)
+           2048 STORE_FAST               8 (r)
+
+ 88        2050 LOAD_FAST                0 (ttk)
+           2052 LOAD_ATTR               33 (NULL|self + Frame)
+           2072 LOAD_FAST                7 (frm)
+           2074 CALL                     1
+           2082 STORE_FAST               9 (opt)
+
+ 89        2084 PUSH_NULL
+           2086 LOAD_FAST                9 (opt)
+           2088 LOAD_ATTR               40 (grid)
+           2108 LOAD_CONST              71 (())
+           2110 LOAD_FAST                8 (r)
+           2112 LOAD_CONST               1 (0)
+           2114 LOAD_CONST              42 (3)
+           2116 LOAD_CONST              25 ('w')
+           2118 LOAD_CONST              43 (('row', 'column', 'columnspan', 'sticky'))
+           2120 BUILD_CONST_KEY_MAP      4
+           2122 LOAD_FAST                2 (pad)
+           2124 DICT_MERGE               1
+           2126 CALL_FUNCTION_EX         1
+           2128 POP_TOP
+
+ 90        2130 LOAD_FAST                0 (ttk)
+           2132 LOAD_ATTR               39 (NULL|self + Label)
+           2152 LOAD_FAST                9 (opt)
+           2154 LOAD_CONST              44 ('RAM (MB)')
+           2156 KW_NAMES                24 (('text',))
+           2158 CALL                     2
+           2166 LOAD_ATTR               35 (NULL|self + pack)
+           2186 LOAD_CONST              45 ('left')
+           2188 KW_NAMES                46 (('side',))
+           2190 CALL                     1
+           2198 POP_TOP
+
+ 91        2200 LOAD_FAST                0 (ttk)
+           2202 LOAD_ATTR               49 (NULL|self + Spinbox)
+           2222 LOAD_FAST                9 (opt)
+           2224 LOAD_GLOBAL             50 (MIN_RAM_MB)
+           2234 LOAD_GLOBAL             22 (MAX_RAM_MB)
+           2244 LOAD_DEREF              34 (v_ram)
+           2246 LOAD_CONST               9 (4)
+           2248 KW_NAMES                47 (('from_', 'to', 'textvariable', 'width'))
+           2250 CALL                     5
+           2258 LOAD_ATTR               35 (NULL|self + pack)
+           2278 LOAD_CONST              45 ('left')
+           2280 LOAD_CONST               8 (6)
+           2282 KW_NAMES                48 (('side', 'padx'))
+           2284 CALL                     2
+           2292 POP_TOP
+
+ 92        2294 LOAD_FAST                0 (ttk)
+           2296 LOAD_ATTR               39 (NULL|self + Label)
+           2316 LOAD_FAST                9 (opt)
+           2318 LOAD_CONST              49 ('   Geometry')
+           2320 KW_NAMES                24 (('text',))
+           2322 CALL                     2
+           2330 LOAD_ATTR               35 (NULL|self + pack)
+           2350 LOAD_CONST              45 ('left')
+           2352 KW_NAMES                46 (('side',))
+           2354 CALL                     1
+           2362 POP_TOP
+
+ 93        2364 LOAD_FAST                0 (ttk)
+           2366 LOAD_ATTR               53 (NULL|self + Combobox)
+           2386 LOAD_FAST                9 (opt)
+           2388 LOAD_DEREF              31 (v_geo)
+           2390 BUILD_LIST               0
+           2392 LOAD_CONST              50 (('auto', 'lba', 'none'))
+           2394 LIST_EXTEND              1
+           2396 LOAD_CONST               8 (6)
+           2398 LOAD_CONST              51 ('readonly')
+           2400 KW_NAMES                52 (('textvariable', 'values', 'width', 'state'))
+           2402 CALL                     5
+           2410 LOAD_ATTR               35 (NULL|self + pack)
+
+ 94        2430 LOAD_CONST              45 ('left')
+           2432 LOAD_CONST               8 (6)
+
+ 93        2434 KW_NAMES                48 (('side', 'padx'))
+           2436 CALL                     2
+           2444 POP_TOP
+
+ 95        2446 LOAD_FAST                8 (r)
+           2448 LOAD_CONST               3 (1)
+           2450 BINARY_OP               13 (+=)
+           2454 STORE_FAST               8 (r)
+
+ 96        2456 LOAD_DEREF              27 (tk)
+           2458 LOAD_ATTR               55 (NULL|self + Text)
+           2478 LOAD_FAST                7 (frm)
+           2480 LOAD_CONST              53 (14)
+           2482 LOAD_CONST              54 ('word')
+           2484 KW_NAMES                55 (('height', 'wrap'))
+           2486 CALL                     3
+           2494 STORE_DEREF             18 (log)
+
+ 97        2496 PUSH_NULL
+           2498 LOAD_DEREF              18 (log)
+           2500 LOAD_ATTR               40 (grid)
+           2520 LOAD_CONST              71 (())
+           2522 LOAD_FAST                8 (r)
+           2524 LOAD_CONST               1 (0)
+           2526 LOAD_CONST              42 (3)
+           2528 LOAD_CONST              56 ('nsew')
+           2530 LOAD_CONST              43 (('row', 'column', 'columnspan', 'sticky'))
+           2532 BUILD_CONST_KEY_MAP      4
+           2534 LOAD_FAST                2 (pad)
+           2536 DICT_MERGE               1
+           2538 CALL_FUNCTION_EX         1
+           2540 POP_TOP
+
+ 98        2542 LOAD_FAST                7 (frm)
+           2544 LOAD_ATTR               57 (NULL|self + rowconfigure)
+           2564 LOAD_FAST                8 (r)
+           2566 LOAD_CONST               3 (1)
+           2568 KW_NAMES                22 (('weight',))
+           2570 CALL                     2
+           2578 POP_TOP
+
+ 99        2580 LOAD_FAST                8 (r)
+           2582 LOAD_CONST               3 (1)
+           2584 BINARY_OP               13 (+=)
+           2588 STORE_FAST               8 (r)
+
+100        2590 LOAD_FAST                0 (ttk)
+           2592 LOAD_ATTR               59 (NULL|self + Progressbar)
+           2612 LOAD_FAST                7 (frm)
+           2614 LOAD_CONST              57 (1000)
+           2616 KW_NAMES                58 (('maximum',))
+           2618 CALL                     2
+           2626 STORE_DEREF             14 (bar)
+
+101        2628 PUSH_NULL
+           2630 LOAD_DEREF              14 (bar)
+           2632 LOAD_ATTR               40 (grid)
+           2652 LOAD_CONST              71 (())
+           2654 LOAD_FAST                8 (r)
+           2656 LOAD_CONST               1 (0)
+           2658 LOAD_CONST              31 (2)
+           2660 LOAD_CONST              28 ('ew')
+           2662 LOAD_CONST              43 (('row', 'column', 'columnspan', 'sticky'))
+           2664 BUILD_CONST_KEY_MAP      4
+           2666 LOAD_FAST                2 (pad)
+           2668 DICT_MERGE               1
+           2670 CALL_FUNCTION_EX         1
+           2672 POP_TOP
+
+102        2674 LOAD_FAST                0 (ttk)
+           2676 LOAD_ATTR               45 (NULL|self + Button)
+           2696 LOAD_FAST                7 (frm)
+           2698 LOAD_CONST              59 ('Make AO486.VHD')
+           2700 KW_NAMES                24 (('text',))
+           2702 CALL                     2
+           2710 STORE_DEREF             15 (btn)
+
+103        2712 PUSH_NULL
+           2714 LOAD_DEREF              15 (btn)
+           2716 LOAD_ATTR               40 (grid)
+           2736 LOAD_CONST              71 (())
+           2738 LOAD_FAST                8 (r)
+           2740 LOAD_CONST              31 (2)
+           2742 LOAD_CONST              32 (('row', 'column'))
+           2744 BUILD_CONST_KEY_MAP      2
+           2746 LOAD_FAST                2 (pad)
+           2748 DICT_MERGE               1
+           2750 CALL_FUNCTION_EX         1
+           2752 POP_TOP
+
+105        2754 LOAD_CONST              72 ((False,))
+           2756 LOAD_CLOSURE            18 (log)
+           2758 BUILD_TUPLE              1
+           2760 LOAD_CONST              60 (<code object say at 0x74cdc4d97eb0, file "ao486prep\gui.py", line 105>)
+           2762 MAKE_FUNCTION            9 (defaults, closure)
+           2764 STORE_DEREF             26 (say)
+
+111        2766 LOAD_CLOSURE            28 (v_b0)
+           2768 LOAD_CLOSURE            29 (v_b1)
+           2770 LOAD_CLOSURE            30 (v_bios_mode)
+           2772 LOAD_CLOSURE            31 (v_geo)
+           2774 LOAD_CLOSURE            35 (v_tpl)
+           2776 BUILD_TUPLE              5
+           2778 LOAD_CONST              61 (<code object opts at 0x74cdc578b690, file "ao486prep\gui.py", line 111>)
+           2780 MAKE_FUNCTION            8 (closure)
+           2782 STORE_DEREF             20 (opts)
+
+117        2784 LOAD_CLOSURE            20 (opts)
+           2786 LOAD_CLOSURE            26 (say)
+           2788 LOAD_CLOSURE            32 (v_in)
+           2790 LOAD_CLOSURE            34 (v_ram)
+           2792 BUILD_TUPLE              4
+           2794 LOAD_CONST              62 (<code object analyse at 0xdb7f8a0, file "ao486prep\gui.py", line 117>)
+           2796 MAKE_FUNCTION            8 (closure)
+           2798 STORE_DEREF             13 (analyse)
+
+126        2800 LOAD_GLOBAL             61 (NULL + queue)
+           2810 LOAD_ATTR               62 (Queue)
+           2830 CALL                     0
+           2838 STORE_DEREF             24 (q)
+
+128        2840 LOAD_CLOSURE            24 (q)
+           2842 BUILD_TUPLE              1
+           2844 LOAD_CONST              63 (<code object worker at 0x74cdc4dcb230, file "ao486prep\gui.py", line 128>)
+           2846 MAKE_FUNCTION            8 (closure)
+           2848 STORE_DEREF             36 (worker)
+
+137        2850 LOAD_CLOSURE            14 (bar)
+           2852 LOAD_CLOSURE            15 (btn)
+           2854 LOAD_CLOSURE            19 (messagebox)
+           2856 LOAD_CLOSURE            23 (poll)
+           2858 LOAD_CLOSURE            24 (q)
+           2860 LOAD_CLOSURE            25 (root)
+           2862 LOAD_CLOSURE            26 (say)
+           2864 LOAD_CLOSURE            33 (v_out)
+           2866 BUILD_TUPLE              8
+           2868 LOAD_CONST              64 (<code object poll at 0xdcfa9a0, file "ao486prep\gui.py", line 137>)
+           2870 MAKE_FUNCTION            8 (closure)
+           2872 STORE_DEREF             23 (poll)
+
+158        2874 LOAD_CLOSURE            14 (bar)
+           2876 LOAD_CLOSURE            15 (btn)
+           2878 LOAD_CLOSURE            19 (messagebox)
+           2880 LOAD_CLOSURE            20 (opts)
+           2882 LOAD_CLOSURE            23 (poll)
+           2884 LOAD_CLOSURE            25 (root)
+           2886 LOAD_CLOSURE            26 (say)
+           2888 LOAD_CLOSURE            27 (tk)
+           2890 LOAD_CLOSURE            32 (v_in)
+           2892 LOAD_CLOSURE            33 (v_out)
+           2894 LOAD_CLOSURE            34 (v_ram)
+           2896 LOAD_CLOSURE            36 (worker)
+           2898 BUILD_TUPLE             12
+           2900 LOAD_CONST              65 (<code object go at 0xdb70400, file "ao486prep\gui.py", line 158>)
+           2902 MAKE_FUNCTION            8 (closure)
+           2904 STORE_FAST              10 (go)
+
+175        2906 LOAD_FAST               10 (go)
+           2908 LOAD_DEREF              15 (btn)
+           2910 LOAD_CONST              66 ('command')
+           2912 STORE_SUBSCR
+
+176        2916 LOAD_CONST              67 ('id')
+           2918 LOAD_CONST               0 (None)
+           2920 BUILD_MAP                1
+           2922 STORE_DEREF             21 (pending)
+
+178        2924 LOAD_CLOSURE            13 (analyse)
+           2926 LOAD_CLOSURE            21 (pending)
+           2928 LOAD_CLOSURE            25 (root)
+           2930 BUILD_TUPLE              3
+           2932 LOAD_CONST              68 (<code object analyse_soon at 0x74cdc4c5e3d0, file "ao486prep\gui.py", line 178>)
+           2934 MAKE_FUNCTION            8 (closure)
+           2936 STORE_FAST              11 (analyse_soon)
+
+183        2938 LOAD_DEREF              32 (v_in)
+           2940 LOAD_DEREF              34 (v_ram)
+           2942 LOAD_DEREF              31 (v_geo)
+           2944 LOAD_DEREF              30 (v_bios_mode)
+           2946 LOAD_DEREF              28 (v_b0)
+           2948 LOAD_DEREF              29 (v_b1)
+           2950 LOAD_DEREF              35 (v_tpl)
+           2952 BUILD_TUPLE              7
+           2954 GET_ITER
+        >> 2956 FOR_ITER                20 (to 3000)
+           2960 STORE_FAST              12 (var)
+
+184        2962 LOAD_FAST               12 (var)
+           2964 LOAD_ATTR               65 (NULL|self + trace_add)
+           2984 LOAD_CONST              69 ('write')
+           2986 LOAD_FAST               11 (analyse_soon)
+           2988 CALL                     2
+           2996 POP_TOP
+           2998 JUMP_BACKWARD           22 (to 2956)
+
+183     >> 3000 END_FOR
+
+185        3002 PUSH_NULL
+           3004 LOAD_DEREF              26 (say)
+           3006 LOAD_CONST              70 ('Choose a bootable disk image (MiSTer ao486 VHD, Next186 VHD, PC disk image, or an existing AO486.VHD).\nboot0.rom / boot1.rom are picked up automatically when they sit next to this program or the image.')
+           3008 CALL                     1
+           3016 POP_TOP
+
+187        3018 LOAD_DEREF              25 (root)
+           3020 LOAD_ATTR               67 (NULL|self + mainloop)
+           3040 CALL                     0
+           3048 POP_TOP
+
+188        3050 RETURN_CONST             1 (0)
+
+Disassembly of <code object pick_in at 0xdb91b90, file "ao486prep\gui.py", line 36>:
+              0 COPY_FREE_VARS           6
+
+ 36           2 RESUME                   0
+
+ 37           4 LOAD_DEREF               3 (filedialog)
+              6 LOAD_ATTR                1 (NULL|self + askopenfilename)
+             26 LOAD_CONST               1 ('Bootable disk image')
+             28 LOAD_DEREF               4 (images)
+             30 KW_NAMES                 2 (('title', 'filetypes'))
+             32 CALL                     2
+             40 STORE_FAST               0 (p)
+
+ 38          42 LOAD_FAST                0 (p)
+             44 POP_JUMP_IF_FALSE      205 (to 456)
+
+ 39          46 LOAD_DEREF               8 (v_out)
+             48 LOAD_ATTR                3 (NULL|self + get)
+             68 CALL                     0
+             76 POP_JUMP_IF_TRUE        76 (to 230)
+
+ 40          78 LOAD_DEREF               8 (v_out)
+             80 LOAD_ATTR                5 (NULL|self + set)
+            100 LOAD_GLOBAL              6 (os)
+            110 LOAD_ATTR                8 (path)
+            130 LOAD_ATTR               11 (NULL|self + join)
+            150 LOAD_GLOBAL              6 (os)
+            160 LOAD_ATTR                8 (path)
+            180 LOAD_ATTR               13 (NULL|self + dirname)
+            200 LOAD_FAST                0 (p)
+            202 CALL                     1
+            210 LOAD_CONST               3 ('AO486.VHD')
+            212 CALL                     2
+            220 CALL                     1
+            228 POP_TOP
+
+ 41     >>  230 LOAD_DEREF               5 (v_b0)
+            232 LOAD_ATTR                3 (NULL|self + get)
+            252 CALL                     0
+            260 POP_JUMP_IF_TRUE        79 (to 420)
+
+ 42         262 LOAD_GLOBAL             15 (NULL + find_bios_near)
+            272 LOAD_GLOBAL              6 (os)
+            282 LOAD_ATTR                8 (path)
+            302 LOAD_ATTR               13 (NULL|self + dirname)
+            322 LOAD_FAST                0 (p)
+            324 CALL                     1
+            332 CALL                     1
+            340 UNPACK_SEQUENCE          2
+            344 STORE_FAST               1 (f0)
+            346 STORE_FAST               2 (f1)
+
+ 43         348 LOAD_FAST                1 (f0)
+            350 POP_JUMP_IF_FALSE       34 (to 420)
+
+ 44         352 LOAD_DEREF               5 (v_b0)
+            354 LOAD_ATTR                5 (NULL|self + set)
+            374 LOAD_FAST                1 (f0)
+            376 CALL                     1
+            384 POP_TOP
+
+ 45         386 LOAD_DEREF               6 (v_b1)
+            388 LOAD_ATTR                5 (NULL|self + set)
+            408 LOAD_FAST                2 (f1)
+            410 CALL                     1
+            418 POP_TOP
+
+ 46     >>  420 LOAD_DEREF               7 (v_in)
+            422 LOAD_ATTR                5 (NULL|self + set)
+            442 LOAD_FAST                0 (p)
+            444 CALL                     1
+            452 POP_TOP
+            454 RETURN_CONST             0 (None)
+
+ 38     >>  456 RETURN_CONST             0 (None)
+
+Disassembly of <code object pick_out at 0x74cdc4ccced0, file "ao486prep\gui.py", line 48>:
+              0 COPY_FREE_VARS           2
+
+ 48           2 RESUME                   0
+
+ 49           4 LOAD_DEREF               1 (filedialog)
+              6 LOAD_ATTR                1 (NULL|self + asksaveasfilename)
+             26 LOAD_CONST               1 ('Save as')
+             28 LOAD_CONST               2 ('AO486.VHD')
+             30 LOAD_CONST               3 ('.VHD')
+
+ 50          32 LOAD_CONST               4 (('VHD', '*.vhd'))
+             34 LOAD_CONST               5 (('All files', '*.*'))
+             36 BUILD_LIST               2
+
+ 49          38 KW_NAMES                 6 (('title', 'initialfile', 'defaultextension', 'filetypes'))
+             40 CALL                     4
+             48 STORE_FAST               0 (p)
+
+ 51          50 LOAD_FAST                0 (p)
+             52 POP_JUMP_IF_FALSE       18 (to 90)
+
+ 52          54 LOAD_DEREF               2 (v_out)
+             56 LOAD_ATTR                3 (NULL|self + set)
+             76 LOAD_FAST                0 (p)
+             78 CALL                     1
+             86 POP_TOP
+             88 RETURN_CONST             0 (None)
+
+ 51     >>   90 RETURN_CONST             0 (None)
+
+Disassembly of <code object pick at 0x74cdc4cccff0, file "ao486prep\gui.py", line 54>:
+              0 COPY_FREE_VARS           1
+
+ 54           2 RESUME                   0
+
+ 55           4 LOAD_DEREF               4 (filedialog)
+              6 LOAD_ATTR                1 (NULL|self + askopenfilename)
+             26 LOAD_FAST                1 (title)
+             28 LOAD_FAST                2 (types)
+             30 KW_NAMES                 1 (('title', 'filetypes'))
+             32 CALL                     2
+             40 STORE_FAST               3 (p)
+
+ 56          42 LOAD_FAST                3 (p)
+             44 POP_JUMP_IF_FALSE       18 (to 82)
+
+ 57          46 LOAD_FAST                0 (var)
+             48 LOAD_ATTR                3 (NULL|self + set)
+             68 LOAD_FAST                3 (p)
+             70 CALL                     1
+             78 POP_TOP
+             80 RETURN_CONST             0 (None)
+
+ 56     >>   82 RETURN_CONST             0 (None)
+
+Disassembly of <code object <lambda> at 0x74cdc4cad610, file "ao486prep\gui.py", line 74>:
+              0 COPY_FREE_VARS           2
+
+ 74           2 RESUME                   0
+              4 PUSH_NULL
+              6 LOAD_DEREF               0 (pick)
+              8 LOAD_DEREF               1 (v_b0)
+             10 LOAD_CONST               1 ('boot0.rom')
+             12 LOAD_CONST               2 (('ROM', '*.rom *.bin'))
+             14 LOAD_CONST               3 (('All', '*.*'))
+             16 BUILD_LIST               2
+             18 CALL                     3
+             26 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x74cdc4cad6f0, file "ao486prep\gui.py", line 79>:
+              0 COPY_FREE_VARS           2
+
+ 79           2 RESUME                   0
+              4 PUSH_NULL
+              6 LOAD_DEREF               0 (pick)
+              8 LOAD_DEREF               1 (v_b1)
+             10 LOAD_CONST               1 ('boot1.rom')
+             12 LOAD_CONST               2 (('ROM', '*.rom *.bin'))
+             14 LOAD_CONST               3 (('All', '*.*'))
+             16 BUILD_LIST               2
+             18 CALL                     3
+             26 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x74cdc4cc0e30, file "ao486prep\gui.py", line 85>:
+              0 COPY_FREE_VARS           4
+
+ 85           2 RESUME                   0
+              4 PUSH_NULL
+              6 LOAD_DEREF               1 (pick)
+              8 LOAD_DEREF               3 (v_tpl)
+             10 LOAD_CONST               1 ('Existing AO486.VHD')
+             12 LOAD_DEREF               0 (images)
+             14 CALL                     3
+
+ 86          22 LOAD_DEREF               2 (v_bios_mode)
+             24 LOAD_ATTR                1 (NULL|self + set)
+             44 LOAD_CONST               2 ('template')
+             46 CALL                     1
+
+ 85          54 BUILD_TUPLE              2
+             56 RETURN_VALUE
+
+Disassembly of <code object say at 0x74cdc4d97eb0, file "ao486prep\gui.py", line 105>:
+              0 COPY_FREE_VARS           1
+
+105           2 RESUME                   0
+
+106           4 LOAD_FAST                1 (clear)
+              6 POP_JUMP_IF_FALSE       18 (to 44)
+
+107           8 LOAD_DEREF               2 (log)
+             10 LOAD_ATTR                1 (NULL|self + delete)
+             30 LOAD_CONST               1 ('1.0')
+             32 LOAD_CONST               2 ('end')
+             34 CALL                     2
+             42 POP_TOP
+
+108     >>   44 LOAD_DEREF               2 (log)
+             46 LOAD_ATTR                3 (NULL|self + insert)
+             66 LOAD_CONST               2 ('end')
+             68 LOAD_FAST                0 (text)
+             70 LOAD_CONST               3 ('\n')
+             72 BINARY_OP                0 (+)
+             76 CALL                     2
+             84 POP_TOP
+
+109          86 LOAD_DEREF               2 (log)
+             88 LOAD_ATTR                5 (NULL|self + see)
+            108 LOAD_CONST               2 ('end')
+            110 CALL                     1
+            118 POP_TOP
+            120 RETURN_CONST             0 (None)
+
+Disassembly of <code object opts at 0x74cdc578b690, file "ao486prep\gui.py", line 111>:
+              0 COPY_FREE_VARS           5
+
+111           2 RESUME                   0
+
+112           4 LOAD_DEREF               4 (v_geo)
+              6 LOAD_ATTR                1 (NULL|self + get)
+             26 CALL                     0
+             34 LOAD_CONST               1 ('auto')
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE        2 (to 46)
+             42 LOAD_CONST               0 (None)
+             44 JUMP_FORWARD            15 (to 76)
+        >>   46 LOAD_DEREF               4 (v_geo)
+             48 LOAD_ATTR                1 (NULL|self + get)
+             68 CALL                     0
+        >>   76 STORE_FAST               0 (geo)
+
+113          78 LOAD_DEREF               3 (v_bios_mode)
+             80 LOAD_ATTR                1 (NULL|self + get)
+            100 CALL                     0
+            108 LOAD_CONST               2 ('template')
+            110 COMPARE_OP              40 (==)
+            114 POP_JUMP_IF_FALSE       31 (to 178)
+
+114         116 LOAD_GLOBAL              3 (NULL + dict)
+            126 LOAD_DEREF               5 (v_tpl)
+            128 LOAD_ATTR                1 (NULL|self + get)
+            148 CALL                     0
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               0 (None)
+        >>  164 LOAD_FAST                0 (geo)
+            166 KW_NAMES                 3 (('template', 'geometry'))
+            168 CALL                     2
+            176 RETURN_VALUE
+
+115     >>  178 LOAD_GLOBAL              3 (NULL + dict)
+            188 LOAD_DEREF               1 (v_b0)
+            190 LOAD_ATTR                1 (NULL|self + get)
+            210 CALL                     0
+            218 COPY                     1
+            220 POP_JUMP_IF_TRUE         2 (to 226)
+            222 POP_TOP
+            224 LOAD_CONST               0 (None)
+        >>  226 LOAD_DEREF               2 (v_b1)
+            228 LOAD_ATTR                1 (NULL|self + get)
+            248 CALL                     0
+            256 COPY                     1
+            258 POP_JUMP_IF_TRUE         2 (to 264)
+            260 POP_TOP
+            262 LOAD_CONST               0 (None)
+        >>  264 LOAD_FAST                0 (geo)
+            266 KW_NAMES                 4 (('bios', 'vgabios', 'geometry'))
+            268 CALL                     3
+            276 RETURN_VALUE
+
+Disassembly of <code object analyse at 0xdb7f8a0, file "ao486prep\gui.py", line 117>:
+              0 COPY_FREE_VARS           4
+
+117           2 RESUME                   0
+
+118           4 LOAD_DEREF               4 (v_in)
+              6 LOAD_ATTR                1 (NULL|self + get)
+             26 CALL                     0
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+119          36 RETURN_CONST             0 (None)
+
+120     >>   38 NOP
+
+121          40 LOAD_GLOBAL              3 (NULL + prepare)
+             50 LOAD_DEREF               4 (v_in)
+             52 LOAD_ATTR                1 (NULL|self + get)
+             72 CALL                     0
+             80 LOAD_CONST               0 (None)
+             82 LOAD_GLOBAL              5 (NULL + int)
+             92 LOAD_DEREF               5 (v_ram)
+             94 LOAD_ATTR                1 (NULL|self + get)
+            114 CALL                     0
+            122 CALL                     1
+            130 BUILD_TUPLE              3
+            132 LOAD_CONST               1 ('dry_run')
+            134 LOAD_CONST               2 (True)
+            136 BUILD_MAP                1
+            138 PUSH_NULL
+            140 LOAD_DEREF               2 (opts)
+            142 CALL                     0
+            150 DICT_MERGE               1
+            152 CALL_FUNCTION_EX         1
+            154 STORE_FAST               0 (rep)
+
+122         156 PUSH_NULL
+            158 LOAD_DEREF               3 (say)
+            160 LOAD_CONST               3 ('\n')
+            162 LOAD_ATTR                7 (NULL|self + join)
+            182 LOAD_FAST                0 (rep)
+            184 LOAD_ATTR                9 (NULL|self + lines)
+            204 CALL                     0
+            212 CALL                     1
+            220 LOAD_CONST               2 (True)
+            222 KW_NAMES                 4 (('clear',))
+            224 CALL                     2
+            232 POP_TOP
+            234 RETURN_CONST             0 (None)
+        >>  236 PUSH_EXC_INFO
+
+123         238 LOAD_GLOBAL             10 (PrepError)
+            248 LOAD_GLOBAL             12 (OSError)
+            258 LOAD_GLOBAL             14 (ValueError)
+            268 BUILD_TUPLE              3
+            270 CHECK_EXC_MATCH
+            272 POP_JUMP_IF_FALSE       23 (to 320)
+            274 STORE_FAST               1 (e)
+
+124         276 PUSH_NULL
+            278 LOAD_DEREF               3 (say)
+            280 LOAD_CONST               5 ('Error: ')
+            282 LOAD_FAST                1 (e)
+            284 FORMAT_VALUE             0
+            286 BUILD_STRING             2
+            288 LOAD_CONST               2 (True)
+            290 KW_NAMES                 4 (('clear',))
+            292 CALL                     2
+            300 POP_TOP
+            302 POP_EXCEPT
+            304 LOAD_CONST               0 (None)
+            306 STORE_FAST               1 (e)
+            308 DELETE_FAST              1 (e)
+            310 RETURN_CONST             0 (None)
+        >>  312 LOAD_CONST               0 (None)
+            314 STORE_FAST               1 (e)
+            316 DELETE_FAST              1 (e)
+            318 RERAISE                  1
+
+123     >>  320 RERAISE                  0
+        >>  322 COPY                     3
+            324 POP_EXCEPT
+            326 RERAISE                  1
+ExceptionTable:
+  40 to 232 -> 236 [0]
+  236 to 274 -> 322 [1] lasti
+  276 to 300 -> 312 [1] lasti
+  312 to 320 -> 322 [1] lasti
+
+Disassembly of <code object worker at 0x74cdc4dcb230, file "ao486prep\gui.py", line 128>:
+              0 COPY_FREE_VARS           1
+
+128           2 RESUME                   0
+
+129           4 NOP
+
+130           6 LOAD_GLOBAL              1 (NULL + prepare)
+             16 LOAD_FAST                0 (args)
+             18 LOAD_CONST               1 (0)
+             20 BINARY_SUBSCR
+             24 LOAD_CONST               2 ('progress')
+             26 LOAD_CLOSURE             3 (q)
+             28 BUILD_TUPLE              1
+             30 LOAD_CONST               3 (<code object <lambda> at 0x74cdc4cc1430, file "ao486prep\gui.py", line 130>)
+             32 MAKE_FUNCTION            8 (closure)
+             34 BUILD_MAP                1
+             36 LOAD_FAST                0 (args)
+             38 LOAD_CONST               4 (1)
+             40 BINARY_SUBSCR
+             44 DICT_MERGE               1
+             46 CALL_FUNCTION_EX         1
+             48 STORE_FAST               1 (rep)
+
+131          50 LOAD_DEREF               3 (q)
+             52 LOAD_ATTR                3 (NULL|self + put)
+             72 LOAD_CONST               5 ('ok')
+             74 LOAD_FAST                1 (rep)
+             76 BUILD_TUPLE              2
+             78 CALL                     1
+             86 POP_TOP
+             88 RETURN_CONST             0 (None)
+        >>   90 PUSH_EXC_INFO
+
+132          92 LOAD_GLOBAL              4 (PrepError)
+            102 LOAD_GLOBAL              6 (OSError)
+            112 LOAD_GLOBAL              8 (ValueError)
+            122 BUILD_TUPLE              3
+            124 CHECK_EXC_MATCH
+            126 POP_JUMP_IF_FALSE       38 (to 204)
+            128 STORE_FAST               2 (e)
+
+133         130 LOAD_DEREF               3 (q)
+            132 LOAD_ATTR                3 (NULL|self + put)
+            152 LOAD_CONST               6 ('err')
+            154 LOAD_GLOBAL             11 (NULL + str)
+            164 LOAD_FAST                2 (e)
+            166 CALL                     1
+            174 BUILD_TUPLE              2
+            176 CALL                     1
+            184 POP_TOP
+            186 POP_EXCEPT
+            188 LOAD_CONST               0 (None)
+            190 STORE_FAST               2 (e)
+            192 DELETE_FAST              2 (e)
+            194 RETURN_CONST             0 (None)
+        >>  196 LOAD_CONST               0 (None)
+            198 STORE_FAST               2 (e)
+            200 DELETE_FAST              2 (e)
+            202 RERAISE                  1
+
+134     >>  204 LOAD_GLOBAL             12 (Exception)
+            214 CHECK_EXC_MATCH
+            216 POP_JUMP_IF_FALSE       40 (to 298)
+            218 POP_TOP
+
+135         220 LOAD_DEREF               3 (q)
+            222 LOAD_ATTR                3 (NULL|self + put)
+            242 LOAD_CONST               6 ('err')
+            244 LOAD_GLOBAL             15 (NULL + traceback)
+            254 LOAD_ATTR               16 (format_exc)
+            274 CALL                     0
+            282 BUILD_TUPLE              2
+            284 CALL                     1
+            292 POP_TOP
+            294 POP_EXCEPT
+            296 RETURN_CONST             0 (None)
+
+134     >>  298 RERAISE                  0
+        >>  300 COPY                     3
+            302 POP_EXCEPT
+            304 RERAISE                  1
+ExceptionTable:
+  6 to 86 -> 90 [0]
+  90 to 128 -> 300 [1] lasti
+  130 to 184 -> 196 [1] lasti
+  196 to 292 -> 300 [1] lasti
+  298 to 298 -> 300 [1] lasti
+
+Disassembly of <code object <lambda> at 0x74cdc4cc1430, file "ao486prep\gui.py", line 130>:
+              0 COPY_FREE_VARS           1
+
+130           2 RESUME                   0
+              4 LOAD_DEREF               2 (q)
+              6 LOAD_ATTR                1 (NULL|self + put)
+             26 LOAD_CONST               1 ('p')
+             28 LOAD_FAST                0 (d)
+             30 LOAD_CONST               2 (1000)
+             32 BINARY_OP                5 (*)
+             36 LOAD_FAST                1 (t)
+             38 BINARY_OP                2 (//)
+             42 BUILD_TUPLE              2
+             44 CALL                     1
+             52 RETURN_VALUE
+
+Disassembly of <code object poll at 0xdcfa9a0, file "ao486prep\gui.py", line 137>:
+              0 COPY_FREE_VARS           8
+
+137           2 RESUME                   0
+
+138           4 NOP
+
+139           6 NOP
+
+140     >>    8 LOAD_DEREF               6 (q)
+             10 LOAD_ATTR                1 (NULL|self + get_nowait)
+             30 CALL                     0
+             38 UNPACK_SEQUENCE          2
+             42 STORE_FAST               0 (kind)
+             44 STORE_FAST               1 (val)
+
+141          46 LOAD_FAST                0 (kind)
+             48 LOAD_CONST               2 ('p')
+             50 COMPARE_OP              40 (==)
+             54 POP_JUMP_IF_FALSE        6 (to 68)
+
+142          56 LOAD_FAST                1 (val)
+             58 LOAD_DEREF               2 (bar)
+             60 LOAD_CONST               3 ('value')
+             62 STORE_SUBSCR
+             66 JUMP_FORWARD           129 (to 326)
+
+143     >>   68 LOAD_FAST                0 (kind)
+             70 LOAD_CONST               4 ('ok')
+             72 COMPARE_OP              40 (==)
+             76 POP_JUMP_IF_FALSE       89 (to 256)
+
+144          78 LOAD_CONST               5 ('normal')
+             80 LOAD_DEREF               3 (btn)
+             82 LOAD_CONST               6 ('state')
+             84 STORE_SUBSCR
+
+145          88 PUSH_NULL
+             90 LOAD_DEREF               8 (say)
+             92 LOAD_CONST               7 ('\n')
+             94 LOAD_ATTR                3 (NULL|self + join)
+            114 LOAD_FAST                1 (val)
+            116 LOAD_ATTR                5 (NULL|self + lines)
+            136 CALL                     0
+            144 CALL                     1
+            152 LOAD_CONST               1 (True)
+            154 KW_NAMES                 8 (('clear',))
+            156 CALL                     2
+            164 POP_TOP
+
+146         166 PUSH_NULL
+            168 LOAD_DEREF               8 (say)
+            170 LOAD_CONST               9 ('\nWritten: ')
+            172 LOAD_DEREF               9 (v_out)
+            174 LOAD_ATTR                7 (NULL|self + get)
+            194 CALL                     0
+            202 FORMAT_VALUE             0
+            204 LOAD_CONST              10 ('\nCopy it to the root of the SD card as AO486.VHD.')
+            206 BUILD_STRING             3
+            208 CALL                     1
+            216 POP_TOP
+
+147         218 LOAD_DEREF               4 (messagebox)
+            220 LOAD_ATTR                9 (NULL|self + showinfo)
+            240 LOAD_CONST              11 ('ao486prep')
+            242 LOAD_CONST              12 ('Done.')
+            244 CALL                     2
+            252 POP_TOP
+
+148         254 RETURN_CONST             0 (None)
+
+150     >>  256 LOAD_CONST               5 ('normal')
+            258 LOAD_DEREF               3 (btn)
+            260 LOAD_CONST               6 ('state')
+            262 STORE_SUBSCR
+
+151         266 PUSH_NULL
+            268 LOAD_DEREF               8 (say)
+            270 LOAD_CONST              13 ('Error: ')
+            272 LOAD_FAST                1 (val)
+            274 FORMAT_VALUE             0
+            276 BUILD_STRING             2
+            278 CALL                     1
+            286 POP_TOP
+
+152         288 LOAD_DEREF               4 (messagebox)
+            290 LOAD_ATTR               11 (NULL|self + showerror)
+            310 LOAD_CONST              11 ('ao486prep')
+            312 LOAD_FAST                1 (val)
+            314 CALL                     2
+            322 POP_TOP
+
+153         324 RETURN_CONST             0 (None)
+
+139     >>  326 JUMP_BACKWARD          160 (to 8)
+        >>  328 PUSH_EXC_INFO
+
+154         330 LOAD_GLOBAL             12 (queue)
+            340 LOAD_ATTR               14 (Empty)
+            360 CHECK_EXC_MATCH
+            362 POP_JUMP_IF_FALSE        3 (to 370)
+            364 POP_TOP
+
+155         366 POP_EXCEPT
+            368 JUMP_FORWARD             4 (to 378)
+
+154     >>  370 RERAISE                  0
+        >>  372 COPY                     3
+            374 POP_EXCEPT
+            376 RERAISE                  1
+
+156     >>  378 LOAD_DEREF               7 (root)
+            380 LOAD_ATTR               17 (NULL|self + after)
+            400 LOAD_CONST              14 (100)
+            402 LOAD_DEREF               5 (poll)
+            404 CALL                     2
+            412 POP_TOP
+            414 RETURN_CONST             0 (None)
+ExceptionTable:
+  6 to 252 -> 328 [0]
+  256 to 322 -> 328 [0]
+  326 to 326 -> 328 [0]
+  328 to 364 -> 372 [1] lasti
+  370 to 370 -> 372 [1] lasti
+
+Disassembly of <code object go at 0xdb70400, file "ao486prep\gui.py", line 158>:
+              0 COPY_FREE_VARS          12
+
+158           2 RESUME                   0
+
+159           4 LOAD_DEREF               9 (v_in)
+              6 LOAD_ATTR                1 (NULL|self + get)
+             26 CALL                     0
+             34 POP_JUMP_IF_FALSE       16 (to 68)
+             36 LOAD_DEREF              10 (v_out)
+             38 LOAD_ATTR                1 (NULL|self + get)
+             58 CALL                     0
+             66 POP_JUMP_IF_TRUE        19 (to 106)
+
+160     >>   68 LOAD_DEREF               3 (messagebox)
+             70 LOAD_ATTR                3 (NULL|self + showwarning)
+             90 LOAD_CONST               1 ('ao486prep')
+             92 LOAD_CONST               2 ('Choose the input image and the output file.')
+             94 CALL                     2
+            102 POP_TOP
+
+161         104 RETURN_CONST             0 (None)
+
+162     >>  106 LOAD_GLOBAL              4 (os)
+            116 LOAD_ATTR                6 (path)
+            136 LOAD_ATTR                9 (NULL|self + exists)
+            156 LOAD_DEREF              10 (v_out)
+            158 LOAD_ATTR                1 (NULL|self + get)
+            178 CALL                     0
+            186 CALL                     1
+            194 POP_JUMP_IF_FALSE       36 (to 268)
+            196 LOAD_DEREF               3 (messagebox)
+            198 LOAD_ATTR               11 (NULL|self + askyesno)
+            218 LOAD_CONST               1 ('ao486prep')
+            220 LOAD_DEREF              10 (v_out)
+            222 LOAD_ATTR                1 (NULL|self + get)
+            242 CALL                     0
+            250 FORMAT_VALUE             0
+            252 LOAD_CONST               3 (' exists. Overwrite?')
+            254 BUILD_STRING             2
+            256 CALL                     2
+            264 POP_JUMP_IF_TRUE         1 (to 268)
+
+163         266 RETURN_CONST             0 (None)
+
+164     >>  268 NOP
+
+165         270 LOAD_GLOBAL             13 (NULL + int)
+            280 LOAD_DEREF              11 (v_ram)
+            282 LOAD_ATTR                1 (NULL|self + get)
+            302 CALL                     0
+            310 CALL                     1
+            318 STORE_FAST               0 (ram)
+
+169         320 LOAD_CONST               5 ('disabled')
+            322 LOAD_DEREF               2 (btn)
+            324 LOAD_CONST               6 ('state')
+            326 STORE_SUBSCR
+
+170         330 LOAD_CONST               7 (0)
+            332 LOAD_DEREF               1 (bar)
+            334 LOAD_CONST               8 ('value')
+            336 STORE_SUBSCR
+
+171         340 PUSH_NULL
+            342 LOAD_DEREF               7 (say)
+            344 LOAD_CONST               9 ('Working...')
+            346 LOAD_CONST              10 (True)
+            348 KW_NAMES                11 (('clear',))
+            350 CALL                     2
+            358 POP_TOP
+
+172         360 LOAD_GLOBAL             19 (NULL + threading)
+            370 LOAD_ATTR               20 (Thread)
+            390 LOAD_DEREF              12 (worker)
+            392 LOAD_DEREF               9 (v_in)
+            394 LOAD_ATTR                1 (NULL|self + get)
+            414 CALL                     0
+            422 LOAD_DEREF              10 (v_out)
+            424 LOAD_ATTR                1 (NULL|self + get)
+            444 CALL                     0
+            452 LOAD_FAST                0 (ram)
+            454 BUILD_TUPLE              3
+            456 PUSH_NULL
+            458 LOAD_DEREF               4 (opts)
+            460 CALL                     0
+            468 BUILD_TUPLE              2
+            470 BUILD_TUPLE              1
+            472 LOAD_CONST              10 (True)
+            474 KW_NAMES                12 (('target', 'args', 'daemon'))
+            476 CALL                     3
+            484 LOAD_ATTR               23 (NULL|self + start)
+            504 CALL                     0
+            512 POP_TOP
+
+173         514 LOAD_DEREF               6 (root)
+            516 LOAD_ATTR               25 (NULL|self + after)
+            536 LOAD_CONST              13 (100)
+            538 LOAD_DEREF               5 (poll)
+            540 CALL                     2
+            548 POP_TOP
+            550 RETURN_CONST             0 (None)
+        >>  552 PUSH_EXC_INFO
+
+166         554 LOAD_GLOBAL             14 (ValueError)
+            564 LOAD_DEREF               8 (tk)
+            566 LOAD_ATTR               16 (TclError)
+            586 BUILD_TUPLE              2
+            588 CHECK_EXC_MATCH
+            590 POP_JUMP_IF_FALSE       21 (to 634)
+            592 POP_TOP
+
+167         594 LOAD_DEREF               3 (messagebox)
+            596 LOAD_ATTR                3 (NULL|self + showwarning)
+            616 LOAD_CONST               1 ('ao486prep')
+            618 LOAD_CONST               4 ('RAM must be a number.')
+            620 CALL                     2
+            628 POP_TOP
+
+168         630 POP_EXCEPT
+            632 RETURN_CONST             0 (None)
+
+166     >>  634 RERAISE                  0
+        >>  636 COPY                     3
+            638 POP_EXCEPT
+            640 RERAISE                  1
+ExceptionTable:
+  270 to 318 -> 552 [0]
+  552 to 628 -> 636 [1] lasti
+  634 to 634 -> 636 [1] lasti
+
+Disassembly of <code object analyse_soon at 0x74cdc4c5e3d0, file "ao486prep\gui.py", line 178>:
+              0 COPY_FREE_VARS           3
+
+178           2 RESUME                   0
+
+179           4 LOAD_DEREF               2 (pending)
+              6 LOAD_CONST               1 ('id')
+              8 BINARY_SUBSCR
+             12 POP_JUMP_IF_FALSE       20 (to 54)
+
+180          14 LOAD_DEREF               3 (root)
+             16 LOAD_ATTR                1 (NULL|self + after_cancel)
+             36 LOAD_DEREF               2 (pending)
+             38 LOAD_CONST               1 ('id')
+             40 BINARY_SUBSCR
+             44 CALL                     1
+             52 POP_TOP
+
+181     >>   54 LOAD_DEREF               3 (root)
+             56 LOAD_ATTR                3 (NULL|self + after)
+             76 LOAD_CONST               2 (400)
+             78 LOAD_DEREF               1 (analyse)
+             80 CALL                     2
+             88 LOAD_DEREF               2 (pending)
+             90 LOAD_CONST               1 ('id')
+             92 STORE_SUBSCR
+             96 RETURN_CONST             0 (None)
