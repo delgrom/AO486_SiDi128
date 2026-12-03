@@ -14,7 +14,7 @@ https://github.com/tdelage26/tdelage/tree/main/AO486_SiDi128
 
 ## Prepare the boot disk with AO486 Boot Prep
 
-[AO486 Boot Prep for Windows](../AO486%20Boot%20Prep/AO486-bootprep-windows.zip) takes an existing bootable `.vhd` or raw `.img` and writes an `AO486.VHD` ready for this core. You can start with a bootable MiSTer ao486 disk, a Next186 disk, a raw PC disk image, or an existing prepared `AO486.VHD`. The utility adds the BIOS images and writes the CMOS and IDE configuration for the disk. Your input image should already contain the operating system you want to boot.
+[AO486 Boot Prep for Windows](AO486%20Boot%20Prep/AO486-bootprep-windows.zip) takes an existing bootable `.vhd` or raw `.img` and writes an `AO486.VHD` ready for this core. You can start with a bootable MiSTer ao486 disk, a Next186 disk, a raw PC disk image, or an existing prepared `AO486.VHD`. The utility adds the BIOS images and writes the CMOS and IDE configuration for the disk. Your input image should already contain the operating system you want to boot.
 
 1. Extract the ZIP into a folder. Keep `ao486prep-gui.exe`, `boot0.rom`, and `boot1.rom` together so the utility can find both BIOS files.
 2. Run `ao486prep-gui.exe`. Under **Bootable disk image**, select your source `.vhd` or `.img`.

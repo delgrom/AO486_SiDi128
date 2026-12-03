@@ -28,7 +28,7 @@ setting tells the BIOS how much memory to report to the guest.
 
 ## Prepare and install the boot disk
 
-[AO486 Boot Prep for Windows](../../AO486%20Boot%20Prep/AO486-bootprep-windows.zip)
+[AO486 Boot Prep for Windows](../AO486%20Boot%20Prep/AO486-bootprep-windows.zip)
 takes an existing bootable `.vhd` or raw `.img` and creates a prepared
 `AO486.VHD` with the system BIOS, VGA BIOS, and CMOS and IDE configuration.
 The source disk should already contain the operating system you want to boot.
